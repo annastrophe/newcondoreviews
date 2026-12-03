@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Enquire from '../components/Enquire.astro';
 import { getCollection } from 'astro:content';
+import Tag from '../components/Tag.astro';
 import { STAGES } from '../content.config';
 import BarChart from '../components/BarChart.astro';
 import Skyline from '../components/Skyline.astro';
@@ -77,7 +78,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 
         <ul class="list-plain">
           {articles.slice(0, 8).map((a) => (
             <li>
-              <span class="tag stage">{STAGES[a.data.stage as 1].label}</span>
+              <Tag kind="stage" value={STAGES[a.data.stage as 1].label} />
               <span class="tiny" style="margin-left:6px">{projectMap[a.data.project]?.name} · {fmt(a.data.date)}</span><br />
               <a href={`/articles/${a.id}/`}>{a.data.title}</a>
               <p class="small muted" style="margin:4px 0 0">{a.data.description}</p>

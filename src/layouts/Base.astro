@@ -53,6 +53,9 @@ const year = new Date().getFullYear();
       <a class="logo" href="/"><img src="/logo.png" alt="New Condo Reviews" width="162" height="48" /></a>
       <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
       <nav class="nav">
+        <form action="/search/" method="get" class="hsearch" role="search">
+          <input type="search" name="q" placeholder="Search projects, areas…" aria-label="Search the site" />
+        </form>
         <a href="/projects/">Projects</a>
         <a href="/news/">Latest</a>
         <a href="/how-we-review/">How we review</a>
@@ -79,6 +82,7 @@ const year = new Date().getFullYear();
           <ul style="margin-top:8px">
             <li><a href="/projects/">All projects</a></li>
             <li><a href="/news/">Latest articles</a></li>
+            <li><a href="/search/">Search</a></li>
             <li><a href="/how-we-review/">How we review</a></li>
           </ul>
         </div>

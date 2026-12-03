@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { STAGES } from '../content.config';
+const projects = await getCollection('projects');
+const uniq = (a: string[]) => [...new Set(a)].sort();
+const groups = [
+  { key: 'type', label: 'Type', values: ['Condo', 'EC', 'Mixed-use'] },
+  { key: 'region', label: 'Region', values: ['CCR', 'RCR', 'OCR'] },
+  { key: 'area', label: 'Area', values: uniq(projects.map((p) => p.data.area)) },
+  { key: 'stage', label: 'Article stage', values: Object.values(STAGES).map((s) => s.label) },
+  { key: 'status', label: 'Project status', values: ['Land sold', 'Details confirmed', 'Preview', 'Launched'] },
+];
+const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Search new launches and articles" description="Search Singapore new launch condos, ECs and articles by project, area, region, type and coverage stage.">
+  <section class="article-head" style="padding-bottom:8px">
+    <div class="wrap">
+      <p class="eyebrow">Search</p>
+      <h1>Find a project or article</h1>
+      <form class="search-big" role="search" onsubmit="return false">
+        <input id="q" type="search" placeholder="Try “Woodlands EC”, “Chencharu unit mix”, “UOL” or “land sale”" autocomplete="off" aria-label="Search" />
+      </form>
+      <div class="seg" role="tablist" aria-label="Show">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="Project" aria-pressed="false">Projects</button>
+        <button type="button" data-show="Article" aria-pressed="false">Articles</button>
+      </div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:16px">
+    <div class="wrap search-layout">
+      <aside class="filters collapsed" aria-label="Filters">
+        <button type="button" class="filters-toggle" id="ftoggle" aria-expanded="false">Filters</button>
+        {groups.map((g) => (
+          <div class="fgroup">
+            <p class="fgroup-h">{g.label}</p>
+            <div class="fchips">
+              {g.values.map((v) => (
+                <button type="button" class={`tag t-${g.key === 'stage' || g.key === 'status' ? g.key : g.key} v-${slug(v)} chip`} data-key={g.key} data-val={v} aria-pressed="false">
+                  {(g.key === 'stage' || g.key === 'status') && <i class="dot" />}{v}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <button type="button" id="clear" class="linkbtn">Clear all filters</button>
+      </aside>
+      <div>
+        <p id="count" class="small muted" aria-live="polite"></p>
+        <ul id="results" class="results"></ul>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+  (async function () {
+    const items = await fetch('/search-index.json').then((r) => r.json());
+    const $q = document.getElementById('q');
+    const $res = document.getElementById('results');
+    const $count = document.getElementById('count');
+    const chips = [...document.querySelectorAll('.chip')];
+    const segs = [...document.querySelectorAll('.seg button')];
+    const params = new URLSearchParams(location.search);
+    const state = { q: params.get('q') || '', show: params.get('show') || 'all', f: {} };
+    ['type', 'region', 'area', 'stage', 'status'].forEach((k) => {
+      const v = params.getAll(k); if (v.length) state.f[k] = new Set(v);
+    });
+    $q.value = state.q;
+
+    const slug = (v) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const norm = (s) => s.toLowerCase().normalize('NFKD');
+    const tag = (kind, v) => v ? `<a class="tag t-${kind} v-${slug(v)}" href="/search/?${kind}=${encodeURIComponent(v)}">${kind === 'stage' || kind === 'status' ? '<i class="dot"></i>' : ''}${esc(v)}</a>` : '';
+    const synonyms = { 'executive condo': 'ec', 'executive condominium': 'ec', 'integrated': 'mixed-use', 'gls': 'land sale', 'tender': 'land sale', 'launch price': 'estimate', 'showflat': 'preview' };
+
+    function score(it, terms) {
+      if (!terms.length) return 1;
+      const fields = [
+        [norm(it.title), 6], [norm(it.project + ' ' + it.aka), 8], [norm(it.type + ' ' + it.region + ' ' + it.area + ' ' + it.district + ' ' + it.stage + ' ' + it.status), 5],
+        [norm(it.developer), 4], [norm(it.desc), 3], [norm(it.text), 1],
+      ];
+      let total = 0;
+      for (const t of terms) {
+        let best = 0;
+        const re = new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (t.length <= 3 ? '($|[^a-z0-9])' : ''));
+        for (const [f, w] of fields) if (re.test(f)) best = Math.max(best, w);
+        if (!best) return 0; // every term must match somewhere
+        total += best;
+      }
+      return total;
+    }
+
+    let render = function () {
+      let q = norm(state.q.trim());
+      for (const [k, v] of Object.entries(synonyms)) q = q.replace(k, v);
+      const terms = q.split(/\s+/).filter(Boolean);
+      const out = items
+        .filter((it) => state.show === 'all' || it.kind === state.show)
+        .filter((it) => Object.entries(state.f).every(([k, set]) => !set.size || set.has(it[k])))
+        .map((it) => ({ it, s: score(it, terms) }))
+        .filter((x) => x.s > 0)
+        .sort((a, b) => b.s - a.s || (a.it.kind === 'Project' ? -1 : 1) || b.it.date.localeCompare(a.it.date));
+      $count.textContent = `${out.length} result${out.length === 1 ? '' : 's'}`;
+      $res.innerHTML = out.length ? out.map(({ it }) => `
+        <li class="result">
+          <div class="tags">
+            <span class="kind">${it.kind}</span>
+            ${tag('type', it.type)}${tag('region', it.region)}${tag('area', it.area)}${it.kind === 'Article' ? tag('stage', it.stage) : tag('status', it.status)}
+          </div>
+          <a class="result-t" href="${it.url}">${esc(it.title)}</a>
+          <p class="small muted">${esc(it.desc)}</p>
+          <p class="tiny">${it.kind === 'Article' ? esc(it.project) + ' · ' : ''}Preview: ${esc(it.preview)}</p>
+        </li>`).join('') : '<li class="result"><strong>No matches.</strong> <span class="muted">Try fewer words or clear a filter.</span></li>';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(!!state.f[c.dataset.key]?.has(c.dataset.val))));
+      segs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === state.show)));
+      const p = new URLSearchParams();
+      if (state.q) p.set('q', state.q);
+      if (state.show !== 'all') p.set('show', state.show);
+      for (const [k, set] of Object.entries(state.f)) for (const v of set) p.append(k, v);
+      history.replaceState(null, '', '/search/' + (p.toString() ? '?' + p : ''));
+    };
+    $q.addEventListener('input', () => { state.q = $q.value; render(); });
+    chips.forEach((c) => c.addEventListener('click', () => {
+      const s = (state.f[c.dataset.key] ||= new Set());
+      s.has(c.dataset.val) ? s.delete(c.dataset.val) : s.add(c.dataset.val);
+      render();
+    }));
+    segs.forEach((b) => b.addEventListener('click', () => { state.show = b.dataset.show; render(); }));
+    document.getElementById('clear').addEventListener('click', () => { state.f = {}; state.q = ''; $q.value = ''; state.show = 'all'; render(); });
+    const $ft = document.getElementById('ftoggle');
+    const $fa = document.querySelector('.filters');
+    function ftLabel() { const n = Object.values(state.f).reduce((a, s) => a + s.size, 0); $ft.textContent = (($fa.classList.contains('collapsed')) ? 'Show filters' : 'Hide filters') + (n ? ` (${n})` : ''); }
+    $ft.addEventListener('click', () => { $fa.classList.toggle('collapsed'); $ft.setAttribute('aria-expanded', String(!$fa.classList.contains('collapsed'))); ftLabel(); });
+    const _render = render; render = function () { _render(); ftLabel(); };
+    render();
+    if (!params.toString() && matchMedia('(min-width: 861px)').matches) $q.focus();
+  })();
+  </script>
+</Base>

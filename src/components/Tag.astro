@@ -1,0 +1,14 @@
+---
+// Category pill. Each category has its own colour family (orange is the logo blue's complement).
+//  type   → Condo blue · EC orange · Mixed-use purple
+//  region → CCR rose · RCR green · OCR teal
+//  area   → neutral outline
+//  status / stage → white pill with a coloured dot
+import { tagHref } from '../lib/tags';
+interface Props { kind: 'type' | 'region' | 'area' | 'status' | 'stage'; value: string; label?: string; link?: boolean }
+const { kind, value, label, link = true } = Astro.props;
+const slug = value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const href = link ? tagHref(kind, value) : undefined;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class={`tag t-${kind} v-${slug}`} href={href}>{(kind === 'status' || kind === 'stage') && <i class="dot" />}{label ?? value}</Tag>

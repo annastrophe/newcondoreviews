@@ -1,17 +1,19 @@
 ---
 import Tracker from './Tracker.astro';
 import Cover from './Cover.astro';
+import Tag from './Tag.astro';
 interface Props { p: any; i?: number }
 const { p, i = 1 } = Astro.props;
 const d = p.data;
 ---
-<a class="card has-cover" href={`/projects/${p.id}/`}>
+<a class="card has-cover" href={`/projects/${p.id}/`} data-type={d.type} data-region={d.region} data-status={d.status} data-area={d.area}>
   <Cover name={d.name} type={d.type} area={d.area} stat={d.landRate} statLabel={`psf ppr land · ${d.units} homes`} seed={i + 3} />
   <div class="card-body">
     <div class="tags">
-      <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
-      <span class="tag">{d.district} · {d.area}</span>
-      <span class="tag">{d.region}</span>
+      <Tag kind="type" value={d.type} link={false} />
+      <Tag kind="region" value={d.region} link={false} />
+      <Tag kind="area" value={d.area} label={`${d.district} · ${d.area}`} link={false} />
+      <Tag kind="status" value={d.status} link={false} />
     </div>
     <h3>{d.name}</h3>
     <p class="small muted" style="margin:0">{d.summary}</p>

@@ -7,6 +7,7 @@ import { STAGES } from '../../content.config';
 import Infographics from '../../components/Infographics.astro';
 import Gallery from '../../components/Gallery.astro';
 import Skyline from '../../components/Skyline.astro';
+import Tag from '../../components/Tag.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -50,9 +51,8 @@ const ld = {
     <div class="wrap" style="position:relative">
       <div class="breadcrumbs"><a href="/projects/">Projects</a> / {d.name}</div>
       <div class="tags" style="margin-bottom:10px">
-        <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
-        <span class="tag">{d.district} · {d.area}</span><span class="tag">{d.region}</span>
-        <span class="tag stage">{d.status}</span>
+        <Tag kind="type" value={d.type} /><Tag kind="region" value={d.region} />
+        <Tag kind="area" value={d.area} label={`${d.district} · ${d.area}`} /><Tag kind="status" value={d.status} />
       </div>
       <h1>{d.name}</h1>
       {d.formerName && <p class="muted small">Previously referred to as {d.formerName}</p>}
@@ -82,7 +82,7 @@ const ld = {
             const a = articles.find((x) => x.data.stage === n);
             return (
               <li>
-                <span class="tag stage">{n}. {STAGES[n as 1].label}</span><br />
+                <Tag kind="stage" value={STAGES[n as 1].label} label={`${n}. ${STAGES[n as 1].label}`} /><br />
                 {a ? (
                   <><a href={`/articles/${a.id}/`}>{a.data.title}</a><p class="small muted" style="margin:4px 0 0">{a.data.description}</p></>
                 ) : (

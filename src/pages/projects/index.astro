@@ -38,7 +38,38 @@ const ld = {
           ))}
         </tbody>
       </table>
-      <div class="grid grid-3">{projects.map((p, i) => <ProjectCard p={p} i={i} />)}</div>
+      <div class="filterbar" aria-label="Filter projects">
+        <span class="fgroup-h">Filter:</span>
+        {['Condo', 'EC', 'Mixed-use'].map((v) => <button type="button" class={`tag t-type v-${v.toLowerCase()} chip`} data-key="type" data-val={v} aria-pressed="false">{v}</button>)}
+        <span class="sep" />
+        {['CCR', 'RCR', 'OCR'].map((v) => <button type="button" class={`tag t-region v-${v.toLowerCase()} chip`} data-key="region" data-val={v} aria-pressed="false">{v}</button>)}
+        <span class="sep" />
+        {['Land sold', 'Details confirmed', 'Preview', 'Launched'].map((v) => <button type="button" class={`tag t-status v-${v.toLowerCase().replace(/ /g, '-')} chip`} data-key="status" data-val={v} aria-pressed="false"><i class="dot" />{v}</button>)}
+        <a href="/search/?show=Project" class="small" style="margin-left:auto">Search all →</a>
+      </div>
+      <p id="pcount" class="small muted"></p>
+      <div class="grid grid-3" id="pgrid">{projects.map((p, i) => <ProjectCard p={p} i={i} />)}</div>
+      <script is:inline>
+        (function () {
+          const chips = [...document.querySelectorAll('.filterbar .chip')];
+          const cards = [...document.querySelectorAll('#pgrid .card')];
+          const f = {};
+          function apply() {
+            let n = 0;
+            cards.forEach((c) => {
+              const ok = Object.entries(f).every(([k, s]) => !s.size || s.has(c.dataset[k]));
+              c.style.display = ok ? '' : 'none'; if (ok) n++;
+            });
+            document.getElementById('pcount').textContent = `Showing ${n} of ${cards.length} projects`;
+            chips.forEach((ch) => ch.setAttribute('aria-pressed', String(!!f[ch.dataset.key]?.has(ch.dataset.val))));
+          }
+          chips.forEach((ch) => ch.addEventListener('click', () => {
+            const s = (f[ch.dataset.key] ||= new Set());
+            s.has(ch.dataset.val) ? s.delete(ch.dataset.val) : s.add(ch.dataset.val); apply();
+          }));
+          apply();
+        })();
+      </script>
     </div>
   </section>
 </Base>

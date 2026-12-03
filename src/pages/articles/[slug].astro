@@ -7,6 +7,7 @@ import { STAGES } from '../../content.config';
 import { SITE } from '../../config';
 import Infographics from '../../components/Infographics.astro';
 import Gallery from '../../components/Gallery.astro';
+import Tag from '../../components/Tag.astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -49,7 +50,10 @@ if (d.faq?.length) {
   <section class="article-head">
     <div class="wrap narrow" style="margin-left:max(20px, calc((100vw - var(--wrap)) / 2))">
       <div class="breadcrumbs"><a href="/projects/">Projects</a> / <a href={`/projects/${project!.id}/`}>{pd.name}</a> / {STAGES[d.stage as 1].label}</div>
-      <span class="tag stage">Stage {d.stage} of 4 · {STAGES[d.stage as 1].label}</span>
+      <div class="tags">
+        <Tag kind="stage" value={STAGES[d.stage as 1].label} label={`Stage ${d.stage} of 4 · ${STAGES[d.stage as 1].label}`} />
+        <Tag kind="type" value={pd.type} /><Tag kind="region" value={pd.region} /><Tag kind="area" value={pd.area} />
+      </div>
       <h1 style="margin-top:12px">{d.title}</h1>
       <p class="lede muted" style="font-size:19px">{d.description}</p>
       <p class="byline">By the {SITE.author} · {fmt(d.date)}{d.updated && ` · Updated ${fmt(d.updated)}`}</p>
