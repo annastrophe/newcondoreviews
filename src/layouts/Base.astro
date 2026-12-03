@@ -17,6 +17,7 @@ const orgLd = {
   '@type': 'Organization',
   name: SITE.name,
   url: SITE.url,
+  logo: `${SITE.url}/icon-512.png`,
   description: SITE.description,
 };
 const lds = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
@@ -35,8 +36,11 @@ const year = new Date().getFullYear();
   <meta property="og:type" content={type} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content={SITE.name} />
-  <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content={new URL('/og.png', SITE.url).href} />
+  <meta name="theme-color" content="#245c9d" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +50,7 @@ const year = new Date().getFullYear();
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="/"><span class="logo-mark">NCR</span> New Condo Reviews</a>
+      <a class="logo" href="/"><img src="/logo.png" alt="New Condo Reviews" width="162" height="48" /></a>
       <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
       <nav class="nav">
         <a href="/projects/">Projects</a>
@@ -63,7 +67,7 @@ const year = new Date().getFullYear();
     <div class="wrap">
       <div class="cols">
         <div>
-          <a class="logo" href="/"><span class="logo-mark">NCR</span> New Condo Reviews</a>
+          <a class="logo" href="/"><img src="/logo.png" alt="New Condo Reviews" width="162" height="48" /></a>
           <p style="margin-top:12px">{SITE.tagline} We follow every project from land tender to launch weekend, and we're not the developer's official site.</p>
           <p class="tiny">
             Information is compiled from URA, HDB, developer releases and public reports and may change. Check with the developer's sales team before you commit.
