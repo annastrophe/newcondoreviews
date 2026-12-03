@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Upcoming Singapore new launch condos and ECs',
+  itemListElement: projects.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1, name: p.data.name, url: `https://newcondoreviews.com/projects/${p.id}/`,
+  })),
+};
+---
+<Base title="Upcoming New Launch Condos & ECs in Singapore" description="Every upcoming Singapore new launch condo and EC we track, with land price, unit count, developer and preview date." jsonLd={ld}>
+  <section class="article-head">
+    <div class="wrap">
+      <p class="eyebrow">Directory</p>
+      <h1>Upcoming new launches</h1>
+      <p class="lede muted" style="max-width:680px">Sorted by expected preview date. Each project page brings together everything we've published on it, from the land tender onward.</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:8px">
+    <div class="wrap">
+      <table class="facts" style="margin-bottom:36px;background:#fff">
+        <thead><tr><th style="width:auto">Project</th><th style="width:auto">Type</th><th style="width:auto">Area</th><th style="width:auto">Homes</th><th style="width:auto">Land (psf ppr)</th><th style="width:auto">Preview</th></tr></thead>
+        <tbody>
+          {projects.map((p) => (
+            <tr>
+              <td><a href={`/projects/${p.id}/`}><strong>{p.data.name}</strong></a></td>
+              <td>{p.data.type}</td>
+              <td>{p.data.district} {p.data.area}</td>
+              <td>{p.data.units}</td>
+              <td>{p.data.landRate}</td>
+              <td>{p.data.previewDate}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="grid grid-3">{projects.map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+</Base>

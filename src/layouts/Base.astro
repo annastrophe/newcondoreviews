@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { SITE, disclosureLine } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: object | object[];
+}
+const { title, description = SITE.description, type = 'website', jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — Singapore New Launch Condo & EC Reviews`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+};
+const lds = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  {lds.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/"><span class="logo-mark">NCR</span> New Condo Reviews</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
+      <nav class="nav">
+        <a href="/projects/">Projects</a>
+        <a href="/news/">Latest</a>
+        <a href="/how-we-review/">How we review</a>
+        <a href="/enquire/" class="btn">Visit a showflat</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="logo" href="/"><span class="logo-mark">NCR</span> New Condo Reviews</a>
+          <p style="margin-top:12px">{SITE.tagline} We follow every project from land tender to launch weekend, and we're not the developer's official site.</p>
+          <p class="tiny">
+            Information is compiled from URA, HDB, developer releases and public reports and may change. Check with the developer's sales team before you commit.
+            Showflat and enquiry arrangements are handled by {disclosureLine()}.
+          </p>
+        </div>
+        <div>
+          <strong>Explore</strong>
+          <ul style="margin-top:8px">
+            <li><a href="/projects/">All projects</a></li>
+            <li><a href="/news/">Latest articles</a></li>
+            <li><a href="/how-we-review/">How we review</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Get help</strong>
+          <ul style="margin-top:8px">
+            <li><a href="/enquire/">Book a showflat visit</a></li>
+            <li><a href="/enquire/?mode=talk">Ask a question</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:24px">© {year} {SITE.name}</p>
+    </div>
+  </footer>
+</body>
+</html>

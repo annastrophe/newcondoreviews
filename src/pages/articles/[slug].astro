@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tracker from '../../components/Tracker.astro';
+import Enquire from '../../components/Enquire.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { STAGES } from '../../content.config';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const d = a.data;
+const project = await getEntry('projects', d.project);
+const pd = project!.data;
+const { Content } = await render(a);
+const siblings = (await getCollection('articles', (x) => x.data.project === d.project)).sort((x, y) => x.data.stage - y.data.stage);
+const links: Record<number, string> = {};
+siblings.forEach((s) => { links[s.data.stage] = `/articles/${s.id}/`; });
+const fmt = (x: Date) => x.toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = `${SITE.url}/articles/${a.id}/`;
+
+const ld: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    author: { '@type': 'Organization', name: SITE.author },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: url,
+    about: pd.name,
+  },
+];
+if (d.faq?.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+---
+<Base title={d.title} description={d.description} type="article" jsonLd={ld}>
+  <section class="article-head">
+    <div class="wrap narrow" style="margin-left:max(20px, calc((100vw - var(--wrap)) / 2))">
+      <div class="breadcrumbs"><a href="/projects/">Projects</a> / <a href={`/projects/${project!.id}/`}>{pd.name}</a> / {STAGES[d.stage as 1].label}</div>
+      <span class="tag stage">Stage {d.stage} of 4 · {STAGES[d.stage as 1].label}</span>
+      <h1 style="margin-top:12px">{d.title}</h1>
+      <p class="lede muted" style="font-size:19px">{d.description}</p>
+      <p class="byline">By the {SITE.author} · {fmt(d.date)}{d.updated && ` · Updated ${fmt(d.updated)}`}</p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap layout-article">
+      <article>
+        <div class="callout" style="margin-bottom:24px">
+          <strong>{pd.name}</strong> · {pd.type} · {pd.district} {pd.area} · {pd.units} homes · Preview: {pd.previewDate}
+          <div style="margin-top:10px"><Tracker stage={pd.stage} links={links} /></div>
+        </div>
+        <div class="prose"><Content /></div>
+
+        {d.faq?.length && (
+          <section class="prose">
+            <h2>Quick answers</h2>
+            {d.faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+          </section>
+        )}
+
+        {d.sources?.length && (
+          <section style="margin-top:32px">
+            <p class="eyebrow">Sources</p>
+            <ul class="small">{d.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a></li>)}</ul>
+          </section>
+        )}
+
+        <div class="callout" style="margin-top:32px">
+          <strong>More on {pd.name}:</strong>
+          <ul style="margin:8px 0 0">
+            {siblings.filter((s) => s.id !== a.id).map((s) => <li><a href={`/articles/${s.id}/`}>{s.data.title}</a></li>)}
+            <li><a href={`/projects/${project!.id}/`}>Project page and key facts</a></li>
+          </ul>
+        </div>
+      </article>
+      <aside class="sticky"><Enquire project={pd.name} /></aside>
+    </div>
+  </section>
+</Base>

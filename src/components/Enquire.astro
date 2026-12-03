@@ -1,0 +1,134 @@
+---
+import { FORM_EMAIL, disclosureLine } from '../config';
+
+interface Props {
+  project?: string; // project display name, pre-selects
+  projects?: string[]; // options for the dropdown
+  compact?: boolean;
+}
+const { project = '', projects = [], compact = false } = Astro.props;
+const id = 'enq-' + Math.random().toString(36).slice(2, 8);
+---
+<div class="enquire" id={id} data-endpoint={`https://formsubmit.co/ajax/${FORM_EMAIL}`}>
+  <h3>{project ? `Seeing ${project}?` : 'Want to see it in person?'}</h3>
+  <p class="small muted" style="margin-bottom:14px">
+    {compact
+      ? "We'll book the showflat slot for you. No obligation, and it costs you nothing."
+      : "Tell us when you're free and we'll book a showflat slot with the sales gallery. If you'd rather just ask something first, use the other tab. There's no obligation, and it costs you nothing: the developer pays agency fees, so you pay the same price either way."}
+  </p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-mode="visit">Book a showflat visit</button>
+    <button type="button" role="tab" aria-selected="false" data-mode="talk">Ask a question</button>
+  </div>
+  <form novalidate>
+    <input type="hidden" name="_subject" value="" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="enquiry_type" value="Showflat visit" />
+    <input type="hidden" name="page" value="" />
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
+
+    <div class="field">
+      <label>Project</label>
+      {projects.length > 0 && !project ? (
+        <select name="project" required>
+          <option value="">Choose a project</option>
+          {projects.map((p) => <option value={p}>{p}</option>)}
+          <option value="Not sure yet">Not sure yet, help me shortlist</option>
+        </select>
+      ) : (
+        <input name="project" value={project} required />
+      )}
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Name</label><input name="name" autocomplete="name" required /></div>
+      <div class="field"><label>Mobile</label><input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="8-digit SG number" required /></div>
+    </div>
+    <div class="field"><label>Email <span class="muted">(optional)</span></label><input name="email" type="email" autocomplete="email" /></div>
+
+    <div data-only="visit">
+      <div class="row-2">
+        <div class="field"><label>Preferred day</label>
+          <select name="preferred_day">
+            <option>Weekday</option><option>Saturday</option><option>Sunday</option><option>Preview weekend</option><option>Any</option>
+          </select>
+        </div>
+        <div class="field"><label>Time</label>
+          <select name="preferred_time">
+            <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Who's coming / what matters to you <span class="muted">(optional)</span></label>
+        <textarea name="notes" rows="2" placeholder="e.g. 2 adults, HDB upgrader, need a 4-bedder, budget around $2M"></textarea>
+      </div>
+    </div>
+    <div data-only="talk" hidden>
+      <div class="field"><label>Your question</label>
+        <textarea name="question" rows="4" placeholder="e.g. Am I eligible for this EC? Which stack gets the least afternoon sun? Can I afford it if I sell my 4-room?"></textarea>
+      </div>
+      <div class="field"><label>Best way to reply</label>
+        <select name="reply_via"><option>WhatsApp</option><option>Call</option><option>Email</option></select>
+      </div>
+    </div>
+
+    <label class="check"><input type="checkbox" name="consent" value="yes" required />
+      <span>I agree to be contacted about this enquiry by the salespersons named below, under the PDPA. We don't add you to mailing lists.</span></label>
+    <button class="btn accent" type="submit" style="width:100%">Send</button>
+    <p class="tiny form-err" style="color:#b42318;margin-top:8px" hidden></p>
+  </form>
+  <div class="form-ok">
+    <strong>Got it.</strong> Someone will reply within the day (usually faster) to confirm details. Nothing else happens until you say so.
+  </div>
+  <p class="tiny disclosure">
+    Enquiries are handled by {disclosureLine()}. Not the developer's official site.
+  </p>
+</div>
+
+<script is:inline define:vars={{ id }}>
+(function () {
+  const root = document.getElementById(id);
+  if (!root) return;
+  const form = root.querySelector('form');
+  const ok = root.querySelector('.form-ok');
+  const err = root.querySelector('.form-err');
+  const type = form.querySelector('[name="enquiry_type"]');
+  const subject = form.querySelector('[name="_subject"]');
+  form.querySelector('[name="page"]').value = location.href;
+
+  function setMode(mode) {
+    root.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
+    root.querySelectorAll('[data-only]').forEach((el) => (el.hidden = el.dataset.only !== mode));
+    type.value = mode === 'visit' ? 'Showflat visit' : 'Question';
+  }
+  root.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  if (new URLSearchParams(location.search).get('mode') === 'talk') setMode('talk');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const fd = new FormData(form);
+    const mobile = String(fd.get('mobile') || '').replace(/\D/g, '');
+    if (!fd.get('name') || !fd.get('project') || mobile.length < 8 || !fd.get('consent')) {
+      err.textContent = 'Please fill in project, name, an 8-digit mobile number, and tick the consent box.';
+      err.hidden = false;
+      return;
+    }
+    subject.value = `[NCR] ${type.value}: ${fd.get('project')}`;
+    const data = Object.fromEntries(new FormData(form));
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(root.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('bad');
+      form.hidden = true; root.querySelector('.tabs').hidden = true; ok.style.display = 'block';
+    } catch (_) {
+      err.textContent = 'That didn\'t go through. Please try again in a minute.';
+      err.hidden = false; btn.disabled = false; btn.textContent = 'Send';
+    }
+  });
+})();
+</script>

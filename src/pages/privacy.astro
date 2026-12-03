@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { FORM_EMAIL, disclosureLine } from '../config';
+---
+<Base title="Privacy" description="How New Condo Reviews handles the details you send through enquiry forms.">
+  <section class="article-head">
+    <div class="wrap narrow" style="margin-left:max(20px, calc((100vw - var(--wrap)) / 2))">
+      <h1>Privacy</h1>
+      <div class="prose">
+        <p>When you send an enquiry, we collect your name, mobile number, optional email, the project and anything you write in the form. We use it only to reply to that enquiry and to arrange the showflat visit you asked for.</p>
+        <p>Your details go to the salespersons named below and to the developer's sales team when we book your appointment. We don't sell them or add you to a mailing list.</p>
+        <p>To see, correct or delete what we hold about you, email <a href={`mailto:${FORM_EMAIL}`}>{FORM_EMAIL}</a>.</p>
+        <p class="small muted">{disclosureLine()}.</p>
+      </div>
+    </div>
+  </section>
+</Base>

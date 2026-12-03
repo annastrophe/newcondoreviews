@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { STAGES } from '../../content.config';
+
+const projects = await getCollection('projects');
+const pm = Object.fromEntries(projects.map((p) => [p.id, p.data.name]));
+const articles = (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date || b.data.stage - a.data.stage);
+const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Latest New Launch News, Land Sales & Reviews" description="Every article we've published on Singapore new launches: land sale results, confirmed project details, pre-launch reviews and launch-day sales.">
+  <section class="article-head">
+    <div class="wrap">
+      <p class="eyebrow">Latest</p>
+      <h1>All articles</h1>
+      <div class="pill-nav" style="margin-top:18px">
+        <a href="#all" class="active">All</a>
+        {[1, 2, 3, 4].map((n) => <a href={`#stage-${n}`}>{STAGES[n as 1].label}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0">
+    <div class="wrap narrow" style="margin-left:max(20px, calc((100vw - var(--wrap)) / 2))">
+      <ul class="list-plain" id="all">
+        {articles.map((a) => (
+          <li id={`stage-${a.data.stage}`} data-stage={a.data.stage}>
+            <span class="tag stage">{STAGES[a.data.stage as 1].label}</span>
+            <span class="tiny" style="margin-left:6px">{pm[a.data.project]} · {fmt(a.data.date)}</span><br />
+            <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+            <p class="small muted" style="margin:4px 0 0">{a.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      const pills = document.querySelectorAll('.pill-nav a');
+      function apply() {
+        const h = location.hash.replace('#', '') || 'all';
+        pills.forEach((p) => p.classList.toggle('active', p.getAttribute('href') === '#' + h));
+        document.querySelectorAll('[data-stage]').forEach((li) => {
+          li.style.display = h === 'all' || h === 'stage-' + li.dataset.stage ? '' : 'none';
+        });
+      }
+      pills.forEach((p) => p.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', p.getAttribute('href')); apply(); }));
+      apply();
+    })();
+  </script>
+</Base>

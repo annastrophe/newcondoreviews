@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tracker from '../../components/Tracker.astro';
+import Enquire from '../../components/Enquire.astro';
+import { getCollection, render } from 'astro:content';
+import { STAGES } from '../../content.config';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const articles = (await getCollection('articles', (a) => a.data.project === p.id)).sort((a, b) => a.data.stage - b.data.stage);
+const links: Record<number, string> = {};
+articles.forEach((a) => { links[a.data.stage] = `/articles/${a.id}/`; });
+const fmt = (x: Date) => x.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const rows: [string, string | undefined][] = [
+  ['Type', d.type],
+  ['Location', `${d.address} (${d.district}, ${d.region})`],
+  ['Developer', d.developer],
+  ['Tenure', d.tenure],
+  ['Homes', d.units],
+  ['Unit types', d.unitTypes],
+  ['Nearest MRT/LRT', d.nearestMrt],
+  ['Land price', `${d.landPrice} (${d.landRate} psf ppr)`],
+  ['Tender closed', d.landDate],
+  ['Bids received', d.bids],
+  ['Preview', d.previewDate],
+  ['Booking day', d.bookingDate],
+  ['Expected TOP', d.expectedTop],
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Residence',
+  name: d.name,
+  description: d.summary,
+  address: { '@type': 'PostalAddress', streetAddress: d.address, addressCountry: 'SG' },
+  url: `https://newcondoreviews.com/projects/${p.id}/`,
+};
+---
+<Base title={`${d.name} Review: Land Price, Units, Preview Date`} description={`${d.name} (${d.type}, ${d.area}): ${d.summary}`} jsonLd={ld}>
+  <section class="article-head">
+    <div class="wrap">
+      <div class="breadcrumbs"><a href="/projects/">Projects</a> / {d.name}</div>
+      <div class="tags" style="margin-bottom:10px">
+        <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
+        <span class="tag">{d.district} · {d.area}</span><span class="tag">{d.region}</span>
+        <span class="tag stage">{d.status}</span>
+      </div>
+      <h1>{d.name}</h1>
+      {d.formerName && <p class="muted small">Previously referred to as {d.formerName}</p>}
+      <p class="lede muted" style="max-width:720px;font-size:19px">{d.summary}</p>
+      <div style="max-width:720px;margin-top:20px"><Tracker stage={d.stage} big links={links} /></div>
+    </div>
+  </section>
+  <section class="block" style="padding-top:8px">
+    <div class="wrap layout-article">
+      <div>
+        <h2 style="margin-top:0">Key facts</h2>
+        <table class="facts" style="background:#fff">
+          <tbody>{rows.filter(([, v]) => v).map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+        <p class="tiny" style="margin-top:8px">Last checked {fmt(d.updated)}. Pre-launch details can change until the developer publishes the sales brochure.</p>
+
+        <div class="prose"><Content /></div>
+
+        <h2>Our coverage</h2>
+        <ul class="list-plain">
+          {[1, 2, 3, 4].map((n) => {
+            const a = articles.find((x) => x.data.stage === n);
+            return (
+              <li>
+                <span class="tag stage">{n}. {STAGES[n as 1].label}</span><br />
+                {a ? (
+                  <><a href={`/articles/${a.id}/`}>{a.data.title}</a><p class="small muted" style="margin:4px 0 0">{a.data.description}</p></>
+                ) : (
+                  <span class="muted small">Coming {n === 4 ? 'after launch weekend' : 'once details are released'}.</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <aside class="sticky"><Enquire project={d.name} /></aside>
+    </div>
+  </section>
+</Base>

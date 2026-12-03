@@ -1,0 +1,12 @@
+---
+import { STAGES } from '../content.config';
+interface Props { stage: number; big?: boolean; links?: Record<number, string>; }
+const { stage, big = false, links = {} } = Astro.props;
+---
+<div class:list={['tracker', { big }]} aria-label={`Coverage stage ${stage} of 4`}>
+  {[1, 2, 3, 4].map((n) => (
+    <div class:list={['step', { done: n <= stage, now: n === stage }]}>
+      {links[n] ? <a href={links[n]}>{STAGES[n as 1].label}</a> : STAGES[n as 1].label}
+    </div>
+  ))}
+</div>

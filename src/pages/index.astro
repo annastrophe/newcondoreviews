@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Enquire from '../components/Enquire.astro';
+import { getCollection } from 'astro:content';
+import { STAGES } from '../content.config';
+
+const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
+const projectMap = Object.fromEntries(projects.map((p) => [p.id, p.data]));
+const articles = (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date);
+const upcoming = projects.filter((p) => p.data.status !== 'Launched');
+const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Singapore new launches · Updated weekly</p>
+      <h1>Every new launch condo and EC, from land tender to launch weekend.</h1>
+      <p class="lede">We follow each project in four stages: the land sale, the confirmed details, a full review before preview, and how it actually sold. No developer brochures, no sales pitch.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <a class="btn" href="/projects/">Browse projects</a>
+        <a class="btn ghost" href="/enquire/">Book a showflat visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><h2>Previewing soon</h2><a href="/projects/">All projects →</a></div>
+      <div class="grid grid-3">
+        {upcoming.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--sand)">
+    <div class="wrap">
+      <div class="section-head"><h2>How we cover a launch</h2></div>
+      <div class="how">
+        <div><h3>Land sale</h3><p class="small muted">Who won the tender, what they paid per square foot, and how many others bid. The land price sets the floor for launch prices.</p></div>
+        <div><h3>Confirmed details</h3><p class="small muted">Name, unit count, unit mix, MRT walk and target dates once the developer starts releasing them. We separate confirmed facts from estimates.</p></div>
+        <div><h3>Review & preview</h3><p class="small muted">Who the project suits, the trade-offs, what to check at the showflat, and the preview and booking timeline.</p></div>
+        <div><h3>Launch-day results</h3><p class="small muted">How many units sold on launch weekend, at what average price, and which unit types went first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap layout-article">
+      <div>
+        <div class="section-head"><h2>Latest</h2><a href="/news/">All articles →</a></div>
+        <ul class="list-plain">
+          {articles.slice(0, 8).map((a) => (
+            <li>
+              <span class="tag stage">{STAGES[a.data.stage as 1].label}</span>
+              <span class="tiny" style="margin-left:6px">{projectMap[a.data.project]?.name} · {fmt(a.data.date)}</span><br />
+              <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+              <p class="small muted" style="margin:4px 0 0">{a.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside class="sticky">
+        <Enquire projects={projects.map((p) => p.data.name)} compact />
+      </aside>
+    </div>
+  </section>
+</Base>

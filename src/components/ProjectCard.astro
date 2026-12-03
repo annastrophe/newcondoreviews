@@ -1,0 +1,18 @@
+---
+import Tracker from './Tracker.astro';
+interface Props { p: any; }
+const { p } = Astro.props;
+const d = p.data;
+---
+<a class="card" href={`/projects/${p.id}/`}>
+  <div class="tags">
+    <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
+    <span class="tag">{d.district} · {d.area}</span>
+    <span class="tag">{d.region}</span>
+  </div>
+  <h3>{d.name}</h3>
+  <p class="small muted" style="margin:0">{d.summary}</p>
+  <div class="meta">{d.units} homes · {d.developer.split(',')[0]} · Land {d.landRate} psf ppr</div>
+  <div class="meta"><strong style="color:var(--ink)">Preview:</strong> {d.previewDate}</div>
+  <Tracker stage={d.stage} />
+</a>

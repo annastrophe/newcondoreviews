@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Enquire from '../components/Enquire.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
+---
+<Base title="Book a Showflat Visit or Ask a Question" description="Book a showflat appointment for any Singapore new launch condo or EC, or ask a question first. No obligation, and no extra cost to you.">
+  <section class="article-head">
+    <div class="wrap layout-article">
+      <div>
+        <p class="eyebrow">Showflat visits & questions</p>
+        <h1>See it in person, or ask us first.</h1>
+        <div class="prose">
+          <p>Developers usually run showflat visits by appointment, especially on preview weekends. Send us the project and a rough time, and we'll book the slot and confirm it with you.</p>
+          <h2>What to expect</h2>
+          <ul>
+            <li><strong>No cost to you.</strong> For new launches the developer pays agency fees, so your price is the same whether you walk in alone or book through us.</li>
+            <li><strong>No pressure.</strong> You can come just to look. If it doesn't suit you, we'll say so, and you can say so too.</li>
+            <li><strong>Prepared answers.</strong> Before your visit we'll check eligibility (for ECs), your loan headroom, and which stacks fit what you told us, if you'd like that.</li>
+            <li><strong>One person to deal with.</strong> Your enquiry goes to one CEA-registered salesperson, named under the form. No call centre and no mailing list.</li>
+          </ul>
+          <h2>Questions people usually ask first</h2>
+          <ul>
+            <li>Am I eligible for an EC, and does the income ceiling apply to me?</li>
+            <li>If I sell my HDB, how much cash and CPF do I really have for the downpayment?</li>
+            <li>Which stack or facing should I pick, given the site plan?</li>
+            <li>How does the launch price compare with nearby resale and recent launches?</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="sticky"><Enquire projects={projects.map((p) => p.data.name)} /></aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, disclosureLine } from '../config';
+---
+<Base title="How We Review New Launches" description="Our four-stage method for covering Singapore new launch condos and ECs, where our numbers come from, and how the site is funded.">
+  <section class="article-head">
+    <div class="wrap narrow" style="margin-left:max(20px, calc((100vw - var(--wrap)) / 2))">
+      <p class="eyebrow">About this site</p>
+      <h1>How we review new launches</h1>
+      <div class="prose">
+        <p>{SITE.name} is run by a small research desk that tracks Singapore's private new launch pipeline. We don't put names on articles because the work is a team process and we'd rather you judge the analysis than the byline.</p>
+
+        <h2>Four stages per project</h2>
+        <ol>
+          <li><strong>Land sale.</strong> Published when URA or HDB closes the tender. We report the top bid, the land rate in psf ppr, how many developers bid and how far apart they were.</li>
+          <li><strong>Confirmed details.</strong> Published when the developer starts releasing the name, unit count, unit mix and target dates. We mark what's confirmed and what's still an estimate.</li>
+          <li><strong>Review & preview.</strong> Published before the preview. Who the project suits, the trade-offs, what to check at the showflat, and the dates you need.</li>
+          <li><strong>Launch-day results.</strong> Published after launch weekend. Units sold, average price where it's been reported, and what that tells late buyers.</li>
+        </ol>
+
+        <h2>Where our numbers come from</h2>
+        <p>Tender results come from URA and HDB releases. Project details come from developer announcements and pre-launch briefings, and we cross-check them against news reports. When we estimate something, such as a likely price range, we say so and show the working. Every article lists its sources.</p>
+
+        <h2>What we won't do</h2>
+        <ul>
+          <li>Call a project "the best" without saying who it's best for.</li>
+          <li>Publish a price as fact before the developer releases a price list.</li>
+          <li>Hide the trade-offs. Every review has a section on them.</li>
+        </ul>
+
+        <h2>How the site is funded</h2>
+        <p>Readers can ask us to book a showflat visit or answer a question. Those enquiries are handled by CEA-registered salespersons, who are paid by the developer if a purchase goes ahead. That's the same arrangement as walking into a showflat yourself, and it doesn't change your price. Our reviews are written before any enquiry and aren't paid for by developers.</p>
+        <p class="small muted">{disclosureLine()}.</p>
+      </div>
+    </div>
+  </section>
+</Base>
