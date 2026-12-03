@@ -80,7 +80,7 @@ const id = 'enq-' + Math.random().toString(36).slice(2, 8);
     <strong>Got it.</strong> Someone will reply within the day (usually faster) to confirm details. Nothing else happens until you say so.
   </div>
   <p class="tiny disclosure">
-    Enquiries are handled by {disclosureLine()}. Not the developer's official site.
+    Enquiries are handled by <Fragment set:html={disclosureLine()} />. Not the developer's official site.
   </p>
 </div>
 

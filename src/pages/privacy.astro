@@ -10,7 +10,7 @@ import { FORM_EMAIL, disclosureLine } from '../config';
         <p>When you send an enquiry, we collect your name, mobile number, optional email, the project and anything you write in the form. We use it only to reply to that enquiry and to arrange the showflat visit you asked for.</p>
         <p>Your details go to the salespersons named below and to the developer's sales team when we book your appointment. We don't sell them or add you to a mailing list.</p>
         <p>To see, correct or delete what we hold about you, email <a href={`mailto:${FORM_EMAIL}`}>{FORM_EMAIL}</a>.</p>
-        <p class="small muted">{disclosureLine()}.</p>
+        <p class="small muted"><Fragment set:html={disclosureLine()} />.</p>
       </div>
     </div>
   </section>

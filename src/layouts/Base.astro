@@ -74,7 +74,7 @@ const year = new Date().getFullYear();
           <p style="margin-top:12px">{SITE.tagline} We follow every project from land tender to launch weekend, and we're not the developer's official site.</p>
           <p class="tiny">
             Information is compiled from URA, HDB, developer releases and public reports and may change. Check with the developer's sales team before you commit.
-            Showflat and enquiry arrangements are handled by {disclosureLine()}.
+            Showflat and enquiry arrangements are handled by <Fragment set:html={disclosureLine()} />.
           </p>
         </div>
         <div>

@@ -30,7 +30,7 @@ import { SITE, disclosureLine } from '../config';
 
         <h2>How the site is funded</h2>
         <p>Readers can ask us to book a showflat visit or answer a question. Those enquiries are handled by CEA-registered salespersons, who are paid by the developer if a purchase goes ahead. That's the same arrangement as walking into a showflat yourself, and it doesn't change your price. Our reviews are written before any enquiry and aren't paid for by developers.</p>
-        <p class="small muted">{disclosureLine()}.</p>
+        <p class="small muted"><Fragment set:html={disclosureLine()} />.</p>
       </div>
     </div>
   </section>

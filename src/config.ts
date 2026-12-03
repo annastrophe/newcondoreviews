@@ -20,11 +20,13 @@ export const FORM_EMAIL = 'info@newcondoreviews.com';
 // contact number of the salesperson, plus agency name and licence number.
 // Shown in small print on enquiry forms and in the footer only.
 export const SALESPERSONS = [
-  { name: 'Andik Imran', ceaReg: 'R061801F', phone: '+65 8736 8736' },
-  { name: 'Mirta Syazanna', ceaReg: 'R070524E', phone: '+65 8736 8736' }, // ← set Mirta's CEA-registered number if different
+  { name: 'Andik Imran', ceaReg: 'R061801F', phone: '+65 8736 8736', url: 'https://andikimran.com' },
+  { name: 'Mirta Syazanna', ceaReg: 'R070524E', phone: '+65 9710 8150', url: 'https://mirta.me' },
 ];
 export const AGENCY = { name: 'PropNex Realty Pte Ltd', licence: 'L3008022J' };
 
+// Returns HTML (names link to each salesperson's site). Render with set:html.
 export const disclosureLine = () =>
-  SALESPERSONS.map((s) => `${s.name} (CEA Reg. No. ${s.ceaReg}, ${s.phone})`).join(' and ') +
-  ` · ${AGENCY.name}, Estate Agent Licence No. ${AGENCY.licence}`;
+  SALESPERSONS.map(
+    (s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a> (CEA Reg. No. ${s.ceaReg}, ${s.phone})`
+  ).join(' and ') + ` · ${AGENCY.name}, Estate Agent Licence No. ${AGENCY.licence}`;
