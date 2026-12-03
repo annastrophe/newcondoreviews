@@ -49,7 +49,7 @@ Developers often shift EC dates by a week or two once HDB signs off on the sales
 
 **It's a family project.** With no 1- or 2-bedders, the target buyer is clear: young families upgrading from HDB flats in Woodlands, Sembawang and Yishun.
 
-**The MRT walk is real.** Woodlands South on the Thomson-East Coast Line runs directly into Orchard and the city. The future RTS Link at Woodlands North is one stop away.
+**The MRT walk is real.** Woodlands South on the Thomson-East Coast Line runs directly into Orchard and the city. The future RTS Link terminal at Woodlands North is two stops up the line.
 
 ## What we're still waiting for
 

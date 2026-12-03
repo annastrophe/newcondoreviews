@@ -43,7 +43,7 @@ CDL has started marketing its Senja Close EC as **Solano Grand**. Details are th
 
 ## What the details tell you
 
-**Two towers, not a cluster.** Solano Grand is the opposite of Wynwood Grand's low-rise layout. Higher floors will get open views over the Bukit Panjang greenery, while lower floors may look onto the multi-storey car park or the expressway side. The stack you pick matters a lot.
+**Two towers, not a cluster.** Solano Grand is the opposite of Wynwood Grand's low-rise layout. Views and noise will vary a lot by floor and facing, especially toward the car park block and the expressway. Check the site plan before you pick a stack.
 
 **It's small for an EC.** About 302 homes means a quieter estate and fewer people at the pool. It also means fewer facilities and a narrower choice of stacks on booking day.
 

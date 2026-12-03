@@ -27,6 +27,6 @@ updated: 2026-12-03
 
 ## What we're watching
 
-- **The integrated premium.** Mall, hawker centre and bus interchange on site is rare in the north. Integrated projects such as Pinery Residences have historically sold quickly on launch weekend.
+- **The integrated premium.** Mall, hawker centre and bus interchange on site is rare in the north, and developers price that convenience in.
 - **A new estate.** Chencharu is still being built. Expect years of construction around you, and check what's planned on the plots facing your stack.
 - **No 1-bedders.** The mix starts at 2 bedrooms, so this is aimed at owner-occupier families more than small-unit investors.

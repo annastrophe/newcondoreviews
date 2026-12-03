@@ -44,7 +44,7 @@ The Dorset Road site now has a name: **Dorset Gardens**. Details are still at an
 
 **It's a compact city-fringe project.** Two towers and about 428 homes on a site of around 10,400 sqm makes for a fairly tight footprint. Expect a vertical layout with facilities on the ground and possibly a sky deck, rather than a sprawling garden estate.
 
-**The location is the case for buying.** Farrer Park is one stop from Little India and two from Dhoby Ghaut. Farrer Park Hospital, Mount Alvernia and the City Square area are close by. For tenants, this is a hospital-and-CBD rental market.
+**The location is the case for buying.** Farrer Park is one stop from Little India and two from Dhoby Ghaut. Farrer Park Hospital and City Square Mall are close by. For tenants, this is a hospital-and-CBD rental market.
 
 **Neighbourhood character varies by street.** The Dorset and Owen Road area mixes older HDB blocks, shophouses and condos. Walk it at night and on a weekend before your visit.
 
