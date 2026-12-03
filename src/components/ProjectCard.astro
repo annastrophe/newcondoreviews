@@ -1,18 +1,22 @@
 ---
 import Tracker from './Tracker.astro';
-interface Props { p: any; }
-const { p } = Astro.props;
+import Cover from './Cover.astro';
+interface Props { p: any; i?: number }
+const { p, i = 1 } = Astro.props;
 const d = p.data;
 ---
-<a class="card" href={`/projects/${p.id}/`}>
-  <div class="tags">
-    <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
-    <span class="tag">{d.district} · {d.area}</span>
-    <span class="tag">{d.region}</span>
+<a class="card has-cover" href={`/projects/${p.id}/`}>
+  <Cover name={d.name} type={d.type} area={d.area} stat={d.landRate} statLabel={`psf ppr land · ${d.units} homes`} seed={i + 3} />
+  <div class="card-body">
+    <div class="tags">
+      <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
+      <span class="tag">{d.district} · {d.area}</span>
+      <span class="tag">{d.region}</span>
+    </div>
+    <h3>{d.name}</h3>
+    <p class="small muted" style="margin:0">{d.summary}</p>
+    <div class="meta">{d.developer.split(/[,(]/)[0].trim()} · {d.bids ? `${d.bids} bids` : ''}</div>
+    <div class="meta"><strong style="color:var(--ink)">Preview:</strong> {d.previewDate}</div>
+    <Tracker stage={d.stage} />
   </div>
-  <h3>{d.name}</h3>
-  <p class="small muted" style="margin:0">{d.summary}</p>
-  <div class="meta">{d.units} homes · {d.developer.split(',')[0]} · Land {d.landRate} psf ppr</div>
-  <div class="meta"><strong style="color:var(--ink)">Preview:</strong> {d.previewDate}</div>
-  <Tracker stage={d.stage} />
 </a>

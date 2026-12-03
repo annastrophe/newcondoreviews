@@ -22,6 +22,17 @@ status: Details confirmed
 sortDate: 2027-01-10
 summary: The first EC in Bukit Panjang in about 15 years. Two towers, around 302 homes, by the same developer and in the same tender round as Wynwood Grand.
 updated: 2026-12-03
+bidList:
+  - { name: "CDL (winner)", psf: 771 }
+bidNote: "5 bids received. Only the top bid has been widely reported."
+comparables:
+  - { name: "Clovelle of Woodlands", psf: 794, note: "Jan 2026" }
+  - { name: "Wynwood Grand", psf: 782, note: "Aug 2025" }
+  - { name: "Solano Grand (Senja Close)", psf: 771, note: "Aug 2025", self: true }
+  - { name: "Aurelle of Tampines", psf: 721, note: "EC" }
+  - { name: "Otto Place (Tengah)", psf: 701, note: "EC" }
+  - { name: "Blossom Residences (Segar Rd, 2010)", psf: 271, note: "Last Bukit Panjang EC site" }
+estimate: { low: 1810, high: 1970, basis: "Land rate × 2.35–2.55, the range recent ECs launched at relative to their land cost" }
 ---
 
 ## What we're watching

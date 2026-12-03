@@ -1,0 +1,16 @@
+---
+// Official developer images. Add files to public/projects/<id>/ and list them in the
+// project's `images:` front matter with an alt text and credit.
+interface Props { images?: { src: string; alt: string; credit: string }[] }
+const { images = [] } = Astro.props;
+---
+{images.length > 0 && (
+  <div class="gallery">
+    {images.map((im) => (
+      <figure>
+        <img src={im.src} alt={im.alt} loading="lazy" />
+        <figcaption>{im.alt} · <span>{im.credit}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+)}

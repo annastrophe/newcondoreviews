@@ -38,7 +38,7 @@ const ld = {
           ))}
         </tbody>
       </table>
-      <div class="grid grid-3">{projects.map((p) => <ProjectCard p={p} />)}</div>
+      <div class="grid grid-3">{projects.map((p, i) => <ProjectCard p={p} i={i} />)}</div>
     </div>
   </section>
 </Base>

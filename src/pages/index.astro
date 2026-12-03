@@ -4,6 +4,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Enquire from '../components/Enquire.astro';
 import { getCollection } from 'astro:content';
 import { STAGES } from '../content.config';
+import BarChart from '../components/BarChart.astro';
+import Skyline from '../components/Skyline.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
 const projectMap = Object.fromEntries(projects.map((p) => [p.id, p.data]));
@@ -12,14 +14,15 @@ const upcoming = projects.filter((p) => p.data.status !== 'Launched');
 const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 <Base>
-  <section class="hero">
-    <div class="wrap">
+  <section class="hero hero-blue">
+    <Skyline />
+    <div class="wrap" style="position:relative">
       <p class="eyebrow">Singapore new launches · Updated weekly</p>
       <h1>Every new launch condo and EC, from land tender to launch weekend.</h1>
       <p class="lede">We follow each project in four stages: the land sale, the confirmed details, a full review before preview, and how it actually sold. No developer brochures, no sales pitch.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-        <a class="btn" href="/projects/">Browse projects</a>
-        <a class="btn ghost" href="/enquire/">Book a showflat visit</a>
+        <a class="btn white" href="/projects/">Browse projects</a>
+        <a class="btn ghost light" href="/enquire/">Book a showflat visit</a>
       </div>
     </div>
   </section>
@@ -28,12 +31,34 @@ const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 
     <div class="wrap">
       <div class="section-head"><h2>Previewing soon</h2><a href="/projects/">All projects →</a></div>
       <div class="grid grid-3">
-        {upcoming.map((p) => <ProjectCard p={p} />)}
+        {upcoming.map((p, i) => <ProjectCard p={p} i={i} />)}
       </div>
     </div>
   </section>
 
-  <section class="block" style="background:var(--sand)">
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>Land rates at a glance</h2><a href="/news/#stage-1">Land sale reports →</a></div>
+      <div class="grid-chart">
+        <BarChart
+          title="What developers paid for the land"
+          subtitle="Winning bid, $ per sq ft per plot ratio. The land rate sets the floor for the launch price."
+          rows={projects.filter((p) => p.data.bidList?.length).sort((a, b) => b.data.bidList![0].psf - a.data.bidList![0].psf).map((p) => ({ label: p.data.name, sub: `${p.data.type} · ${p.data.area}`, value: p.data.bidList![0].psf }))}
+          format={(n) => `$${n.toLocaleString('en-SG')}`}
+          source="URA / HDB tender results"
+        />
+        <BarChart
+          title="Our launch price estimates"
+          subtitle="Midpoint of our estimated average launch price, $ psf. Estimates only, before price lists."
+          rows={projects.filter((p) => p.data.estimate).sort((a, b) => (b.data.estimate!.low + b.data.estimate!.high) - (a.data.estimate!.low + a.data.estimate!.high)).map((p) => ({ label: p.data.name, sub: `$${p.data.estimate!.low.toLocaleString('en-SG')}–${p.data.estimate!.high.toLocaleString('en-SG')}`, value: Math.round((p.data.estimate!.low + p.data.estimate!.high) / 2) }))}
+          format={(n) => `~$${n.toLocaleString('en-SG')}`}
+          source="NCR estimates from land rates and recent launches"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="block band">
     <div class="wrap">
       <div class="section-head"><h2>How we cover a launch</h2></div>
       <div class="how">

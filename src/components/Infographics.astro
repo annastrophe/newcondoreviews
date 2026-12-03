@@ -1,0 +1,75 @@
+---
+import BarChart from './BarChart.astro';
+interface Props { d: any; only?: ('bids' | 'compare' | 'estimate' | 'mix' | 'stats')[] }
+const { d, only = ['stats', 'bids', 'compare', 'estimate', 'mix'] } = Astro.props;
+const want = (k: string) => only.includes(k as any);
+const psf = (n: number) => `$${n.toLocaleString('en-SG')} psf ppr`;
+const est = d.estimate;
+// estimate bar scale
+const eMin = est ? Math.floor((est.low - 400) / 100) * 100 : 0;
+const eMax = est ? Math.ceil((est.high + 300) / 100) * 100 : 1;
+const ex = (v: number) => ((v - eMin) / (eMax - eMin)) * 100;
+const totalMix = d.unitMix?.reduce((s: number, u: any) => s + u.units, 0) ?? 0;
+---
+{want('stats') && (
+  <div class="stat-grid">
+    <div class="stat"><span class="stat-k">Land rate</span><span class="stat-v">{d.landRate}</span><span class="stat-u">psf ppr</span></div>
+    <div class="stat"><span class="stat-k">Paid for land</span><span class="stat-v sm">{d.landPrice}</span></div>
+    <div class="stat"><span class="stat-k">Developers who bid</span><span class="stat-v">{d.bids ?? '—'}</span></div>
+    <div class="stat"><span class="stat-k">Homes</span><span class="stat-v">{d.units}</span></div>
+  </div>
+)}
+
+{want('bids') && d.bidList?.length > 0 && (
+  <BarChart
+    title={`Who bid for the land, and how much`}
+    subtitle="Land rate in $ per sq ft per plot ratio. Darker bar = winning bid."
+    rows={d.bidList.map((b: any, i: number) => ({ label: b.name, value: b.psf, highlight: i === 0 }))}
+    format={(n) => `$${n.toLocaleString('en-SG')}`}
+    note={d.bidNote}
+    source="URA / HDB tender results, as reported"
+  />
+)}
+
+{want('compare') && d.comparables?.length > 0 && (
+  <BarChart
+    title="Land rate vs comparable sites"
+    subtitle="$ psf ppr. Darker bar = this project."
+    rows={[...d.comparables].sort((a: any, b: any) => b.psf - a.psf).map((c: any) => ({ label: c.name, value: c.psf, sub: c.note, highlight: c.self }))}
+    format={(n) => `$${n.toLocaleString('en-SG')}`}
+    source="URA / HDB tender results, as reported"
+  />
+)}
+
+{want('estimate') && est && (
+  <figure class="chart">
+    <figcaption>
+      <p class="chart-title">From land price to likely launch price</p>
+      <p class="chart-sub">Our estimate of the average launch price, before any price list. Not a quoted price.</p>
+    </figcaption>
+    <div class="est">
+      <div class="est-track">
+        <div class="est-band" style={`left:${ex(est.low)}%;width:${ex(est.high) - ex(est.low)}%`}>
+          <span class="est-lbl">${est.low.toLocaleString('en-SG')}–${est.high.toLocaleString('en-SG')} psf</span>
+        </div>
+      </div>
+      <div class="est-axis"><span>${eMin.toLocaleString('en-SG')}</span><span>${eMax.toLocaleString('en-SG')} psf</span></div>
+    </div>
+    <div class="est-flow">
+      <div><span class="stat-k">Land cost</span><strong>{d.landRate} psf ppr</strong></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><span class="stat-k">Estimated average launch</span><strong>${est.low.toLocaleString('en-SG')}–${est.high.toLocaleString('en-SG')} psf</strong></div>
+    </div>
+    <p class="chart-note">How we got there: {est.basis}.</p>
+  </figure>
+)}
+
+{want('mix') && d.unitMix?.length > 0 && (
+  <BarChart
+    title={`Unit mix: ${totalMix.toLocaleString('en-SG')} homes`}
+    subtitle="Number of units by type (developer's pre-launch draft)."
+    rows={d.unitMix.map((u: any) => ({ label: u.type, value: u.units, sub: u.size }))}
+    format={(n) => `${n} (${Math.round((n / totalMix) * 100)}%)`}
+    source="Developer pre-launch information"
+  />
+)}

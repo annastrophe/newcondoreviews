@@ -42,3 +42,20 @@ Forms post to FormSubmit.co. The first submission sends an activation email to `
 npm install
 npm run dev
 ```
+
+## Developer images (renders, site plans, floor plans)
+
+1. Put the files in `public/projects/<project-id>/` (e.g. `public/projects/wynwood-grand/facade.jpg`). Use JPG/WebP, under 400 KB each.
+2. List them in that project's front matter:
+
+```yaml
+images:
+  - { src: "/projects/wynwood-grand/facade.jpg", alt: "Wynwood Grand artist's impression", credit: "Artist's impression, CDL" }
+  - { src: "/projects/wynwood-grand/site-plan.jpg", alt: "Wynwood Grand site plan", credit: "CDL" }
+```
+
+They show on the project page and on stage 2 and 3 articles. Only use images you have permission to use (e.g. the developer's marketing kit).
+
+## Infographics
+
+Charts are generated from these project fields: `bidList`, `bidNote`, `comparables`, `estimate`, `unitMix`. Edit the numbers and the charts update.

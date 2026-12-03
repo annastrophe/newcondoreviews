@@ -1,0 +1,37 @@
+---
+// Horizontal bar chart, single series, built in HTML so it reflows on phones.
+// Colours validated on white: #245c9d (emphasis) / #4f93e0 (others).
+interface Row { label: string; value: number; sub?: string; highlight?: boolean }
+interface Props {
+  title: string;
+  subtitle?: string;
+  rows: Row[];
+  format?: (n: number) => string;
+  note?: string;
+  source?: string;
+}
+const { title, subtitle, rows, note, source } = Astro.props;
+const fmt = Astro.props.format ?? ((n: number) => `$${n.toLocaleString('en-SG')}`);
+const max = Math.max(...rows.map((r) => r.value));
+---
+<figure class="chart">
+  <figcaption>
+    <p class="chart-title">{title}</p>
+    {subtitle && <p class="chart-sub">{subtitle}</p>}
+  </figcaption>
+  <div class="bars" role="list">
+    {rows.map((r) => (
+      <div class:list={['bar-row', { em: r.highlight }]} role="listitem" title={`${r.label}: ${fmt(r.value)}${r.sub ? ' · ' + r.sub : ''}`}>
+        <div class="bar-lbl"><span>{r.label}</span>{r.sub && <small>{r.sub}</small>}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style={`width:${Math.max(2, (r.value / max) * 100).toFixed(1)}%`}><span class="bar-val">{fmt(r.value)}</span></div>
+        </div>
+      </div>
+    ))}
+  </div>
+  {(note || source) && <p class="chart-note">{note}{source && <span>Source: {source}</span>}</p>}
+  <details class="chart-table">
+    <summary>View as table</summary>
+    <table><tbody>{rows.map((r) => <tr><td>{r.label}{r.sub ? ` (${r.sub})` : ''}</td><td>{fmt(r.value)}</td></tr>)}</tbody></table>
+  </details>
+</figure>

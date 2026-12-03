@@ -4,6 +4,9 @@ import Tracker from '../../components/Tracker.astro';
 import Enquire from '../../components/Enquire.astro';
 import { getCollection, render } from 'astro:content';
 import { STAGES } from '../../content.config';
+import Infographics from '../../components/Infographics.astro';
+import Gallery from '../../components/Gallery.astro';
+import Skyline from '../../components/Skyline.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -42,8 +45,9 @@ const ld = {
 };
 ---
 <Base title={`${d.name} Review: Land Price, Units, Preview Date`} description={`${d.name} (${d.type}, ${d.area}): ${d.summary}`} jsonLd={ld}>
-  <section class="article-head">
-    <div class="wrap">
+  <section class="article-head hero-blue">
+    <Skyline />
+    <div class="wrap" style="position:relative">
       <div class="breadcrumbs"><a href="/projects/">Projects</a> / {d.name}</div>
       <div class="tags" style="margin-bottom:10px">
         <span class:list={['tag', { ec: d.type === 'EC' }]}>{d.type}</span>
@@ -59,13 +63,18 @@ const ld = {
   <section class="block" style="padding-top:8px">
     <div class="wrap layout-article">
       <div>
-        <h2 style="margin-top:0">Key facts</h2>
+        <Gallery images={d.images} />
+        <Infographics d={d} only={['stats']} />
+        <h2>Key facts</h2>
         <table class="facts" style="background:#fff">
           <tbody>{rows.filter(([, v]) => v).map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
         </table>
         <p class="tiny" style="margin-top:8px">Last checked {fmt(d.updated)}. Pre-launch details can change until the developer publishes the sales brochure.</p>
 
         <div class="prose"><Content /></div>
+
+        <h2>The land sale in numbers</h2>
+        <Infographics d={d} only={['bids', 'compare', 'estimate', 'mix']} />
 
         <h2>Our coverage</h2>
         <ul class="list-plain">

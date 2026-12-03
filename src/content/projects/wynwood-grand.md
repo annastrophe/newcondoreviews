@@ -22,6 +22,18 @@ status: Preview
 sortDate: 2026-12-11
 summary: Woodlands' first new EC in about a decade, low-rise at 8 storeys, on land that set an EC price record. One of the last ECs on the 5-year MOP.
 updated: 2026-12-03
+bidList:
+  - { name: "CDL (winner)", psf: 782 }
+  - { name: "Sim Lian Group", psf: 781 }
+bidNote: "5 bids received. Only the top two have been widely reported."
+comparables:
+  - { name: "Wynwood Grand (Woodlands Dr 17, plot 1)", psf: 782, note: "Aug 2025", self: true }
+  - { name: "Clovelle of Woodlands (Woodlands Dr 17, plot 2)", psf: 794, note: "Jan 2026" }
+  - { name: "Solano Grand (Senja Close)", psf: 771, note: "Aug 2025" }
+  - { name: "Aurelle of Tampines", psf: 721, note: "EC, launched at ~$1,766 psf" }
+  - { name: "Otto Place (Tengah)", psf: 701, note: "EC, launched at ~$1,700 psf" }
+  - { name: "Lumina Grand (Bukit Batok)", psf: 626, note: "EC, 2022 land" }
+estimate: { low: 1840, high: 1990, basis: "Land rate × 2.35–2.55, the range recent ECs launched at relative to their land cost" }
 ---
 
 ## What we're watching

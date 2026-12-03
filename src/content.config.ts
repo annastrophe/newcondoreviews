@@ -28,6 +28,14 @@ const projects = defineCollection({
     sortDate: z.coerce.date(), // expected preview, for ordering
     summary: z.string(),
     updated: z.coerce.date(),
+    // ── infographic data ──
+    bidList: z.array(z.object({ name: z.string(), psf: z.number(), note: z.string().optional() })).optional(),
+    bidNote: z.string().optional(),
+    comparables: z.array(z.object({ name: z.string(), psf: z.number(), note: z.string().optional(), self: z.boolean().optional() })).optional(),
+    estimate: z.object({ low: z.number(), high: z.number(), basis: z.string() }).optional(),
+    unitMix: z.array(z.object({ type: z.string(), units: z.number(), size: z.string().optional() })).optional(),
+    // ── official developer images: put files in public/projects/<id>/ ──
+    images: z.array(z.object({ src: z.string(), alt: z.string(), credit: z.string() })).optional(),
   }),
 });
 
