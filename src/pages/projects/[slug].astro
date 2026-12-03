@@ -13,6 +13,8 @@ import PreviewBadge from '../../components/PreviewBadge.astro';
 import PriceCompare from '../../components/PriceCompare.astro';
 import Affordability from '../../components/Affordability.astro';
 import StackGuide from '../../components/StackGuide.astro';
+import FloorPlans from '../../components/FloorPlans.astro';
+import Lightbox from '../../components/Lightbox.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -72,7 +74,7 @@ const ld = {
         <Gallery images={d.images} />
         <Infographics d={d} only={['stats']} />
         <nav class="jump" aria-label="On this page">
-          <a href="#facts">Key facts</a>{d.quality && <a href="#quality">Quality</a>}{d.location && <a href="#location">Location</a>}{d.exit && <a href="#exit">Exit strategy</a>}{d.priceCompare && <a href="#price">Price</a>}{d.estimate && <a href="#afford">Affordability</a>}<a href="#stacks">Stacks</a><a href="#land">Land sale</a><a href="#coverage">Articles</a>
+          <a href="#facts">Key facts</a>{d.quality && <a href="#quality">Quality</a>}{d.location && <a href="#location">Location</a>}{d.exit && <a href="#exit">Exit strategy</a>}{d.priceCompare && <a href="#price">Price</a>}{d.floorPlans && <a href="#floorplans">Floor plans</a>}{d.estimate && <a href="#afford">Affordability</a>}<a href="#stacks">Stacks</a><a href="#land">Land sale</a><a href="#coverage">Articles</a>
         </nav>
         <h2 id="facts">Key facts</h2>
         <table class="facts" style="background:#fff">
@@ -83,6 +85,7 @@ const ld = {
         <div class="prose"><Content /></div>
 
         <Insights d={d} />
+        <FloorPlans d={d} />
         <PriceCompare d={d} />
         <Affordability d={d} />
         <StackGuide d={d} />
@@ -110,4 +113,5 @@ const ld = {
       <aside class="sticky"><Enquire project={d.name} /></aside>
     </div>
   </section>
+  <Lightbox />
 </Base>

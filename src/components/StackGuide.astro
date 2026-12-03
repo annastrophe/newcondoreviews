@@ -8,6 +8,12 @@ const stacks = d.stacks ?? [];
   {stacks.length > 0 ? (
     <>
       <p class="insight-sum">Which stacks face what, based on the developer's site plan. Always check the actual unit at the showflat.</p>
+      {d.sitePlan && (
+        <a class="siteplan" href={d.sitePlan.src} data-lightbox data-caption={`${d.name} site plan · ${d.sitePlan.credit}`}>
+          <img src={d.sitePlan.src} alt={`${d.name} site plan showing blocks, stacks and facilities`} loading="lazy" />
+          <span>Tap to enlarge · {d.sitePlan.credit}</span>
+        </a>
+      )}
       <div class="stack-table">
         <table class="facts">
           <thead><tr><th style="width:auto">Stack</th><th style="width:auto">Faces</th><th style="width:auto">Good for</th><th style="width:auto">Watch out for</th></tr></thead>

@@ -4,11 +4,12 @@ description: "What CDL has released so far on Wynwood Grand: 430 homes in 14 eig
 project: wynwood-grand
 stage: 2
 date: 2026-12-03
+updated: 2026-12-03
 faq:
   - q: How many units does Wynwood Grand have?
     a: 430 homes, reported as 14 blocks of 8 storeys.
   - q: What unit types are available at Wynwood Grand?
-    a: Three-, four- and five-bedroom homes only, based on pre-launch information. There are no 1- or 2-bedders.
+    a: "Five types: 3-bedroom Deluxe (829 sq ft, 24 units), 3-bedroom Premium + Study (883–915 sq ft, 136 units), 4-bedroom Premium (1,066–1,076 sq ft, 136 units), 4-bedroom Premium + Study (1,163–1,173 sq ft, 112 units) and 5-bedroom Premium (1,313 sq ft, 22 units)."
   - q: Is Wynwood Grand under the 5-year MOP?
     a: It is reported to keep the 5-year MOP because its land tender closed before the new EC rules applied. Confirm this with HDB's EC terms at launch.
 sources:
@@ -31,9 +32,23 @@ CDL has started releasing details for its Woodlands Drive 17 EC, now named **Wyn
 | Address | 29 Woodlands Drive 17, District 25 |
 | Homes | 430 |
 | Blocks | 14 blocks of 8 storeys |
-| Unit types | 3, 4 and 5 bedrooms |
+| Unit types | 3, 4 and 5 bedrooms (5 types, 8 layouts) |
 | Tenure | 99-year leasehold |
 | MRT | Woodlands South (TEL), about a 5-minute walk |
+
+## Unit mix and sizes
+
+CDL's pre-launch materials give the full mix of 430 homes:
+
+| Type | Size | Units |
+|---|---|---|
+| 3-bedroom Deluxe | 829 sq ft | 24 |
+| 3-bedroom Premium + Study | 883–915 sq ft | 136 |
+| 4-bedroom Premium | 1,066–1,076 sq ft | 136 |
+| 4-bedroom Premium + Study | 1,163–1,173 sq ft | 112 |
+| 5-bedroom Premium | 1,313 sq ft | 22 |
+
+Close to two-thirds of the homes are 3-bedroom-plus-study or 4-bedders. The 5-bedders are scarce at 22 units, and only 24 3-bedroom Deluxe units are on offer, so those two types are likely to go first on booking day. Expected completion is Q2 2030.
 
 ## Still targets, not confirmed
 
@@ -54,8 +69,8 @@ Developers often shift EC dates by a week or two once HDB signs off on the sales
 ## What we're still waiting for
 
 - The price list
-- The detailed unit mix (how many of each type)
-- Floor plans and site plan with stack orientations
 - Whether CDL offers the Deferred Payment Scheme
+
+Floor plans for all eight layouts and the site plan are now on the [project page](/projects/wynwood-grand/#floorplans), with our stack-by-stack guide.
 
 The next stage is our full review before the e-application window opens.

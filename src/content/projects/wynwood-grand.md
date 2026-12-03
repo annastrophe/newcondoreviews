@@ -8,13 +8,13 @@ address: 29 Woodlands Drive 17
 developer: City Developments Limited (CDL Divine Pte Ltd)
 tenure: 99-year leasehold
 units: "430"
-unitTypes: 3, 4 and 5 bedrooms
+unitTypes: "3-bedroom (829–915 sq ft), 4-bedroom (1,066–1,173 sq ft), 5-bedroom (1,313 sq ft)"
 nearestMrt: Woodlands South (Thomson-East Coast Line), about 5 minutes on foot
 landPrice: $360.9 million
 landRate: "$782"
 landDate: 5 Aug 2025 (awarded 26 Aug 2025)
 bids: "5"
-expectedTop: Around 2030
+expectedTop: Q2 2030 (developer)
 previewDate: "Target: e-applications 11–27 Dec 2026"
 bookingDate: "Target: 16 Jan 2027"
 stage: 3
@@ -91,10 +91,46 @@ priceCompare:
   - { name: "Lumina Grand (EC, Bukit Batok)", psf: 1512, kind: "New launch", note: "Average, 2024" }
 priceCompareSource: "EdgeProp transaction data; resale comparisons added once Wynwood Grand's price list is out"
 typicalSizes:
-  - { type: "3-bedroom", sqft: 900 }
-  - { type: "4-bedroom", sqft: 1100 }
-  - { type: "5-bedroom", sqft: 1350 }
-stacksNote: "We'll add a stack-by-stack guide (facing, sun, views, noise) once CDL releases the site plan."
+  - { type: "3-bedroom Deluxe", sqft: 829 }
+  - { type: "3-bedroom Premium + Study", sqft: 883 }
+  - { type: "4-bedroom Premium", sqft: 1066 }
+  - { type: "4-bedroom Premium + Study", sqft: 1163 }
+  - { type: "5-bedroom Premium", sqft: 1313 }
+unitMix:
+  - { type: "3-bedroom Deluxe", units: 24, size: "829 sq ft" }
+  - { type: "3-bedroom Premium + Study", units: 136, size: "883–915 sq ft" }
+  - { type: "4-bedroom Premium", units: 136, size: "1,066–1,076 sq ft" }
+  - { type: "4-bedroom Premium + Study", units: 112, size: "1,163–1,173 sq ft" }
+  - { type: "5-bedroom Premium", units: 22, size: "1,313 sq ft" }
+stacks:
+  - { stack: "Blk 21, 23, 25 (stacks 01–11)", facing: "North side, along Woodlands Drive 17", good: "Closest to the main drop-off and the road towards Woodlands South MRT. Inner stacks look over the central lap pool.", watch: "Road-facing stacks get traffic noise from Woodlands Drive 17. Blk 21 sits beside the drop-off and car park ramp." }
+  - { stack: "Blk 27, 29 (stacks 12–19)", facing: "East edge, towards Woodlands Healing Garden", good: "Green outlook over the healing garden; next to the kids' pool and water play area.", watch: "Some stacks sit near the tennis court and clubhouse, so expect activity noise. Morning sun on east-facing units." }
+  - { stack: "Blk 31, 33, 35 (stacks 20–31)", facing: "Centre-south, between the 50m lap pool and the SLE park connector", good: "North-facing stacks overlook the main pool deck.", watch: "South-facing stacks look towards the Seletar Expressway. Ask about acoustic glazing." }
+  - { stack: "Blk 37, 39, 41 (stacks 32–43)", facing: "South-west, along the Woodlands (SLE) Park Connector", good: "Direct access to the park connector. Several stacks here have the 5-bedroom and 3-bedroom Deluxe layouts.", watch: "Southern stacks face the expressway; western stacks take afternoon sun." }
+  - { stack: "Blk 43, 45 (stacks 44–51)", facing: "West side, facing internal gardens", good: "Inward-facing views over the hammock garden, play court and relaxation lawns. Generally quieter.", watch: "Westernmost stacks take the afternoon sun." }
+  - { stack: "Blk 47 (stacks 52–54)", facing: "North-west corner, by the entrance", good: "Small three-stack block next to the play court and kids' adventure area.", watch: "Closest to the entrance and basement car park ramp." }
+stacksNote: "Based on CDL's site plan (Building Plan dated 30 Oct 2026). Orientation is from the plan's layout; check exact facing, floor and what's in front of your unit at the showflat. Facilities and layouts may change until the sales brochure is final."
+sitePlan: { src: "/projects/wynwood-grand/site-plan.jpg", credit: "Site plan · CDL" }
+floorPlanCredit: "Floor plans · CDL. Areas include balcony and PES; subject to final survey and the sales brochure."
+floorPlans:
+  - { type: "3-bedroom Deluxe", code: "3D1", sqft: 829, src: "/projects/wynwood-grand/floorplan-3d1.jpg" }
+  - { type: "3-bedroom Premium + Study", code: "3PS1", sqft: 883, src: "/projects/wynwood-grand/floorplan-3ps1.jpg" }
+  - { type: "3-bedroom Premium + Study", code: "3PS2", sqft: 915, src: "/projects/wynwood-grand/floorplan-3ps2.jpg" }
+  - { type: "4-bedroom Premium", code: "4P1", sqft: 1066, src: "/projects/wynwood-grand/floorplan-4p1.jpg" }
+  - { type: "4-bedroom Premium", code: "4P2", sqft: 1076, src: "/projects/wynwood-grand/floorplan-4p2.jpg" }
+  - { type: "4-bedroom Premium + Study", code: "4PS1", sqft: 1163, src: "/projects/wynwood-grand/floorplan-4ps1.jpg" }
+  - { type: "4-bedroom Premium + Study", code: "4PS2", sqft: 1173, src: "/projects/wynwood-grand/floorplan-4ps2.jpg" }
+  - { type: "5-bedroom Premium", code: "5P1", sqft: 1313, src: "/projects/wynwood-grand/floorplan-5p1.jpg" }
+images:
+  - { src: "/projects/wynwood-grand/facade-lap-pool.jpg", alt: "Wynwood Grand blocks and 50m lap pool", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/clubhouse.jpg", alt: "Clubhouse", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/kids-pool-aerial.jpg", alt: "Aqua sanctuary and kids' pool", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/lounge-pool.jpg", alt: "Lounge pool and deck", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/water-lily-play.jpg", alt: "Water lily play", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/garden-lawn.jpg", alt: "Garden lawn", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/wynwood-suite.jpg", alt: "Wynwood Suite (function room)", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/culinary-pavilion.jpg", alt: "Culinary pavilion", credit: "Artist's impression · CDL" }
+  - { src: "/projects/wynwood-grand/gym.jpg", alt: "Gymnasium", credit: "Artist's impression · CDL" }
 ---
 
 ## What we're watching

@@ -1,16 +1,18 @@
 ---
-// Official developer images. Add files to public/projects/<id>/ and list them in the
-// project's `images:` front matter with an alt text and credit.
-interface Props { images?: { src: string; alt: string; credit: string }[] }
-const { images = [] } = Astro.props;
+// Official developer images. Files in public/projects/<id>/, listed in the project's `images:`.
+interface Props { images?: { src: string; alt: string; credit: string }[]; limit?: number }
+const { images = [], limit } = Astro.props;
+const shown = limit ? images.slice(0, limit) : images;
 ---
-{images.length > 0 && (
-  <div class="gallery">
-    {images.map((im) => (
-      <figure>
-        <img src={im.src} alt={im.alt} loading="lazy" />
-        <figcaption>{im.alt} · <span>{im.credit}</span></figcaption>
-      </figure>
+{shown.length > 0 && (
+  <div class="gallery g-mosaic">
+    {shown.map((im, i) => (
+      <a href={im.src} data-lightbox data-caption={`${im.alt} · ${im.credit}`} class:list={['g-item', { 'g-hero': i === 0 }]}>
+        <img src={im.src} alt={im.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+        <span class="g-cap">{im.alt}</span>
+      </a>
     ))}
+    {limit && images.length > limit && <span class="g-more">+{images.length - limit} more on the project page</span>}
   </div>
 )}
+{shown.length > 0 && <p class="tiny" style="margin-top:-12px">Artist's impressions, used with permission. Final design may differ.</p>}

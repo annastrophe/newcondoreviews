@@ -1,0 +1,29 @@
+---
+// One lightbox per page for any <a data-lightbox href="img">.
+---
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" class="lb-x" aria-label="Close">×</button>
+  <button type="button" class="lb-prev" aria-label="Previous">‹</button>
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="Next">›</button>
+</div>
+<script is:inline>
+(function () {
+  const lb = document.getElementById('lb'); if (!lb) return;
+  const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+  let list = [], i = 0;
+  const show = () => { const a = list[i]; img.src = a.getAttribute('href'); img.alt = a.dataset.caption || ''; cap.textContent = a.dataset.caption || ''; };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-lightbox]'); if (!a) return;
+    e.preventDefault();
+    list = [...a.closest('section, .gallery, body').querySelectorAll('a[data-lightbox]')].filter((x) => x.offsetParent !== null);
+    i = list.indexOf(a); show(); lb.hidden = false; document.body.style.overflow = 'hidden';
+  });
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  lb.querySelector('.lb-x').onclick = close;
+  lb.onclick = (e) => { if (e.target === lb) close(); };
+  lb.querySelector('.lb-prev').onclick = () => { i = (i - 1 + list.length) % list.length; show(); };
+  lb.querySelector('.lb-next').onclick = () => { i = (i + 1) % list.length; show(); };
+  document.addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') lb.querySelector('.lb-prev').click(); if (e.key === 'ArrowRight') lb.querySelector('.lb-next').click(); });
+})();
+</script>

@@ -1,0 +1,38 @@
+---
+interface Props { d: any }
+const { d } = Astro.props;
+const plans = d.floorPlans ?? [];
+const types = [...new Set(plans.map((p: any) => p.type))] as string[];
+const mix = Object.fromEntries((d.unitMix ?? []).map((u: any) => [u.type.toLowerCase(), u.units]));
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+{plans.length > 0 && (
+  <section class="insight" id="floorplans">
+    <div class="insight-h"><span class="insight-ico" aria-hidden="true">⌗</span><h2>Floor plans</h2></div>
+    <p class="insight-sum">{plans.length} layouts across {types.length} unit types. Tap a plan to see it full size.</p>
+    <div class="fp-filter" role="tablist">
+      <button type="button" class="chip-btn" aria-pressed="true" data-fp="all">All</button>
+      {types.map((t) => <button type="button" class="chip-btn" aria-pressed="false" data-fp={slug(t)}>{t}{mix[t.toLowerCase()] ? ` · ${mix[t.toLowerCase()]} units` : ''}</button>)}
+    </div>
+    <div class="fp-grid">
+      {plans.map((p: any) => (
+        <a class="fp-card" href={p.src} data-type={slug(p.type)} data-lightbox data-caption={`${p.type} · Type ${p.code} · ${p.sqft.toLocaleString('en-SG')} sq ft`}>
+          <img src={p.src} alt={`${d.name} floor plan, ${p.type}, type ${p.code}, ${p.sqft} sq ft`} loading="lazy" />
+          <span><strong>Type {p.code}</strong>{p.type} · {p.sqft.toLocaleString('en-SG')} sq ft</span>
+        </a>
+      ))}
+    </div>
+    {d.floorPlanCredit && <p class="tiny">{d.floorPlanCredit}</p>}
+  </section>
+)}
+<script is:inline>
+(function () {
+  document.querySelectorAll('.fp-filter').forEach((bar) => {
+    const sec = bar.closest('section');
+    bar.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      sec.querySelectorAll('.fp-card').forEach((c) => { c.style.display = b.dataset.fp === 'all' || c.dataset.type === b.dataset.fp ? '' : 'none'; });
+    }));
+  });
+})();
+</script>

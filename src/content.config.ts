@@ -77,6 +77,10 @@ const projects = defineCollection({
       risks: z.array(z.string()),
       sources: z.array(z.object({ title: z.string(), url: z.string() })).optional(),
     }).optional(),
+    // ── floor plans + site plan (official, with permission) ──
+    sitePlan: z.object({ src: z.string(), credit: z.string() }).optional(),
+    floorPlans: z.array(z.object({ type: z.string(), code: z.string(), sqft: z.number(), src: z.string() })).optional(),
+    floorPlanCredit: z.string().optional(),
     // ── official developer images: put files in public/projects/<id>/ ──
     images: z.array(z.object({ src: z.string(), alt: z.string(), credit: z.string() })).optional(),
   }),

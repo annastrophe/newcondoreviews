@@ -8,7 +8,11 @@ const { p, i = 1 } = Astro.props;
 const d = p.data;
 ---
 <a class="card has-cover" href={`/projects/${p.id}/`} data-type={d.type} data-region={d.region} data-status={d.status} data-area={d.area}>
-  <Cover name={d.name} type={d.type} area={d.area} stat={d.landRate} statLabel={`psf ppr land · ${d.units} homes`} seed={i + 3} />
+  {d.images?.length ? (
+    <div class="card-photo"><img src={d.images[0].src} alt={d.images[0].alt} loading="lazy" /><span class="card-photo-stat">{d.landRate} <small>psf ppr land · {d.units} homes</small></span></div>
+  ) : (
+    <Cover name={d.name} type={d.type} area={d.area} stat={d.landRate} statLabel={`psf ppr land · ${d.units} homes`} seed={i + 3} />
+  )}
   <div class="card-body">
     <div class="tags">
       <Tag kind="type" value={d.type} link={false} />

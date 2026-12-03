@@ -13,6 +13,8 @@ import PreviewBadge from '../../components/PreviewBadge.astro';
 import PriceCompare from '../../components/PriceCompare.astro';
 import Affordability from '../../components/Affordability.astro';
 import StackGuide from '../../components/StackGuide.astro';
+import FloorPlans from '../../components/FloorPlans.astro';
+import Lightbox from '../../components/Lightbox.astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -73,11 +75,11 @@ if (d.faq?.length) {
           <div style="margin-top:10px"><Tracker stage={pd.stage} links={links} /></div>
         </div>
         {d.stage === 1 && <Infographics d={pd} only={['stats', 'bids', 'compare']} />}
-        {d.stage === 2 && <><Gallery images={pd.images} /><Infographics d={pd} only={['stats', 'mix']} /></>}
+        {d.stage === 2 && <><Gallery images={pd.images} limit={5} /><Infographics d={pd} only={['stats', 'mix']} /><FloorPlans d={pd} /></>}
         <div class="prose"><Content /></div>
         {d.stage === 1 && <Infographics d={pd} only={['estimate']} />}
         {d.stage === 2 && <Insights d={pd} only={['quality', 'location']} />}
-        {d.stage === 3 && <><Insights d={pd} /><PriceCompare d={pd} /><Affordability d={pd} /><StackGuide d={pd} /><Gallery images={pd.images} /><Infographics d={pd} only={['estimate', 'mix']} /></>}
+        {d.stage === 3 && <><Insights d={pd} /><PriceCompare d={pd} /><FloorPlans d={pd} /><Affordability d={pd} /><StackGuide d={pd} /><Gallery images={pd.images} limit={5} /><Infographics d={pd} only={['estimate', 'mix']} /></>}
 
         {d.faq?.length && (
           <section class="prose">
@@ -104,4 +106,5 @@ if (d.faq?.length) {
       <aside class="sticky"><Enquire project={pd.name} /></aside>
     </div>
   </section>
+  <Lightbox />
 </Base>
