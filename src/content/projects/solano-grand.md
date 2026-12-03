@@ -88,6 +88,9 @@ typicalSizes:
   - { type: "4-bedroom", sqft: 1100 }
   - { type: "5-bedroom", sqft: 1350 }
 stacksNote: "We'll add a stack-by-stack guide once CDL releases the site plan. With two tall towers, facing and floor will matter more than usual."
+images:
+  - { src: "/projects/solano-grand/facade.jpg", alt: "Solano Grand's two residential towers at Senja Close", credit: "Artist's impression · CDL" }
+  - { src: "/projects/solano-grand/pool-gym.jpg", alt: "Lap pool and gym deck", credit: "Artist's impression · CDL" }
 ---
 
 ## What we're watching
