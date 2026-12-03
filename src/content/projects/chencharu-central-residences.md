@@ -6,7 +6,7 @@ district: D27
 area: Yishun (Khatib)
 region: OCR
 address: Chencharu Close
-developer: Gamuda Land, Evia Real Estate and Ho Lee Group (H108)
+developer: Gamuda Land, Evia Real Estate and Ho Lee Group (H108), via Polaris Times Square Residences Pte Ltd
 tenure: 99-year leasehold (from 24 Dec 2025)
 units: "875"
 unitTypes: 2 to 5 bedrooms, about 527–1,389 sq ft
@@ -103,6 +103,9 @@ typicalSizes:
   - { type: "4-bedroom", sqft: 1044 }
   - { type: "5-bedroom", sqft: 1300 }
 stacksNote: "We'll add a stack-by-stack guide once the site plan is released. Check which stacks face the bus interchange and podium."
+images:
+  - { src: "/projects/chencharu-central-residences/facade.jpg", alt: "Chencharu Central Residences towers above the commercial podium", credit: "Artist's impression (draft) · Polaris Times Square Residences" }
+  - { src: "/projects/chencharu-central-residences/location-map.jpg", alt: "Site location between Chencharu Link, Yishun Walk and Khatib MRT", credit: "Location plan · developer" }
 ---
 
 ## What we're watching
