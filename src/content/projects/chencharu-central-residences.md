@@ -87,6 +87,22 @@ exit:
     - "875 units means many owners selling at the same time after completion."
     - "Several years of construction in the surrounding estate."
     - "Integrated premium: you pay more per square foot than at nearby standalone condos."
+preview:
+  status: target
+  start: 2027-01-16
+  end: 2027-01-26
+  booking: 2027-01-30
+  note: "Target dates from the developer's pre-launch materials, as reported."
+priceCompare:
+  - { name: "Pinery Residences (integrated, Tampines)", psf: 2551, kind: "New launch", note: "Average to date" }
+  - { name: "Lentor Central Residences", psf: 2222, kind: "New launch", note: "Average to date" }
+priceCompareSource: "EdgeProp transaction data; Yishun resale condos added once the price list is out"
+typicalSizes:
+  - { type: "2-bedroom", sqft: 603 }
+  - { type: "3-bedroom", sqft: 807 }
+  - { type: "4-bedroom", sqft: 1044 }
+  - { type: "5-bedroom", sqft: 1300 }
+stacksNote: "We'll add a stack-by-stack guide once the site plan is released. Check which stacks face the bus interchange and podium."
 ---
 
 ## What we're watching

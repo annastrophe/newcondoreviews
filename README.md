@@ -67,3 +67,10 @@ Each project file can carry `quality`, `location` and `exit` blocks (see `src/co
 - `quality`: summary, `team` (developer / architect / contractor, mark unconfirmed ones `note: reported`), `track` (past projects with a one-line outcome)
 - `location`: summary, `schools` (level Primary/Secondary/JC/International + distance), `transport`, `amenities`, `upcoming` (transformations with timing)
 - `exit`: summary, `pools` (who buys/rents later, depth Deep/Moderate/Thin, why), `risks`
+
+## Preview status, price comparison, affordability, stack guide
+
+- `preview`: `status` tbc | target | confirmed, plus `start`, `end`, `booking` dates, `soldOut: true` (+ `soldOutDate`) when fully sold, and a short `note`. The badge works out "on now" and "ended" from today's date (browser + a daily 00:05 SGT rebuild).
+- `priceCompare`: list of `{ name, psf, kind: New launch | Resale condo | Resale EC, note }`, plus `priceCompareSource`. Our `estimate` appears as the highlighted bar until the official price list is out — then replace `estimate` with the actual average.
+- `typicalSizes`: `{ type, sqft }` per bedroom type. Used by the affordability calculator. Replace with actual sizes when floor plans are out.
+- `stacks`: `{ stack, facing, good, watch }` from the site plan; `stacksNote` shows until then.

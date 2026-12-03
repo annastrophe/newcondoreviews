@@ -1,0 +1,29 @@
+---
+import BarChart from './BarChart.astro';
+interface Props { d: any }
+const { d } = Astro.props;
+const est = d.estimate;
+const rows = [
+  ...(est ? [{ label: `${d.name} (our estimate)`, sub: `$${est.low.toLocaleString('en-SG')}–${est.high.toLocaleString('en-SG')} psf range`, value: Math.round((est.low + est.high) / 2), highlight: true }] : []),
+  ...(d.priceCompare ?? []).map((c: any) => ({ label: c.name, sub: `${c.kind}${c.note ? ' · ' + c.note : ''}`, value: c.psf })),
+].sort((a, b) => b.value - a.value);
+const hasResale = (d.priceCompare ?? []).some((c: any) => c.kind !== 'New launch');
+---
+{rows.length > 1 && (
+  <section class="insight" id="price">
+    <div class="insight-h"><span class="insight-ico" aria-hidden="true">$</span><h2>Price vs nearby launches and resale</h2></div>
+    <p class="insight-sum">
+      {est
+        ? `Our estimated average of about $${Math.round((est.low + est.high) / 2).toLocaleString('en-SG')} psf, against what comparable projects have actually sold at.`
+        : 'How comparable projects have actually sold.'}
+      {!hasResale && ' Nearby resale prices are added once the developer releases its price list.'}
+    </p>
+    <BarChart
+      title="Average price per square foot"
+      subtitle="Darker bar = this project (our estimate, until the price list is out)."
+      rows={rows}
+      format={(n) => `$${n.toLocaleString('en-SG')}`}
+      source={d.priceCompareSource}
+    />
+  </section>
+)}

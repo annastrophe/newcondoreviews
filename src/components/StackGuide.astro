@@ -1,0 +1,22 @@
+---
+interface Props { d: any }
+const { d } = Astro.props;
+const stacks = d.stacks ?? [];
+---
+<section class="insight" id="stacks">
+  <div class="insight-h"><span class="insight-ico" aria-hidden="true">▦</span><h2>Stack guide</h2></div>
+  {stacks.length > 0 ? (
+    <>
+      <p class="insight-sum">Which stacks face what, based on the developer's site plan. Always check the actual unit at the showflat.</p>
+      <div class="stack-table">
+        <table class="facts">
+          <thead><tr><th style="width:auto">Stack</th><th style="width:auto">Faces</th><th style="width:auto">Good for</th><th style="width:auto">Watch out for</th></tr></thead>
+          <tbody>{stacks.map((s: any) => <tr><td><strong>{s.stack}</strong></td><td>{s.facing}</td><td>{s.good}</td><td>{s.watch}</td></tr>)}</tbody>
+        </table>
+      </div>
+      {d.stacksNote && <p class="tiny">{d.stacksNote}</p>}
+    </>
+  ) : (
+    <p class="insight-sum">{d.stacksNote ?? "We'll add a stack-by-stack guide once the developer releases the site plan."}</p>
+  )}
+</section>

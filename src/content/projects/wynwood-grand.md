@@ -78,6 +78,23 @@ exit:
     - "Clovelle of Woodlands next door (~560 units) will compete for the same resale buyers around the same time."
     - "Norwood Grand (348 units) and other Woodlands condos offer private-condo alternatives at similar prices."
     - "Record land price means a higher entry psf, which leaves less room for gains at MOP."
+preview:
+  status: target
+  start: 2026-12-11
+  end: 2026-12-27
+  booking: 2027-01-16
+  note: "Preview and EC e-application window as reported by multiple agents; CDL has not published the dates."
+priceCompare:
+  - { name: "Aurelle of Tampines (EC)", psf: 1767, kind: "New launch", note: "Average to date" }
+  - { name: "Otto Place (EC, Tengah)", psf: 1757, kind: "New launch", note: "Average to date" }
+  - { name: "Novo Place (EC, Tengah)", psf: 1654, kind: "New launch", note: "Average to date" }
+  - { name: "Lumina Grand (EC, Bukit Batok)", psf: 1512, kind: "New launch", note: "Average, 2024" }
+priceCompareSource: "EdgeProp transaction data; resale comparisons added once Wynwood Grand's price list is out"
+typicalSizes:
+  - { type: "3-bedroom", sqft: 900 }
+  - { type: "4-bedroom", sqft: 1100 }
+  - { type: "5-bedroom", sqft: 1350 }
+stacksNote: "We'll add a stack-by-stack guide (facing, sun, views, noise) once CDL releases the site plan."
 ---
 
 ## What we're watching

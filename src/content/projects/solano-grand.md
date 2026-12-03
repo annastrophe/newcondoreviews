@@ -74,6 +74,20 @@ exit:
     - "LRT access, not MRT, is a common objection from buyers outside Bukit Panjang."
     - "Only about 302 units, so there will be few resale transactions to benchmark against."
     - "Older nearby ECs and condos (e.g. Blossom Residences) will be cheaper alternatives."
+preview:
+  status: tbc
+  note: "Expected around mid-January 2027; CDL hasn't confirmed dates."
+priceCompare:
+  - { name: "Aurelle of Tampines (EC)", psf: 1767, kind: "New launch", note: "Average to date" }
+  - { name: "Otto Place (EC, Tengah)", psf: 1757, kind: "New launch", note: "Average to date" }
+  - { name: "Novo Place (EC, Tengah)", psf: 1654, kind: "New launch", note: "Average to date" }
+  - { name: "Lumina Grand (EC, Bukit Batok)", psf: 1512, kind: "New launch", note: "Average, 2024" }
+priceCompareSource: "EdgeProp transaction data; resale comparisons added once the price list is out"
+typicalSizes:
+  - { type: "3-bedroom", sqft: 900 }
+  - { type: "4-bedroom", sqft: 1100 }
+  - { type: "5-bedroom", sqft: 1350 }
+stacksNote: "We'll add a stack-by-stack guide once CDL releases the site plan. With two tall towers, facing and floor will matter more than usual."
 ---
 
 ## What we're watching

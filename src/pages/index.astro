@@ -7,6 +7,7 @@ import Tag from '../components/Tag.astro';
 import { STAGES } from '../content.config';
 import BarChart from '../components/BarChart.astro';
 import Skyline from '../components/Skyline.astro';
+import PreviewBadge from '../components/PreviewBadge.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
 const projectMap = Object.fromEntries(projects.map((p) => [p.id, p.data]));
@@ -24,6 +25,20 @@ const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
         <a class="btn white" href="/projects/">Browse projects</a>
         <a class="btn ghost light" href="/enquire/">Book a showflat visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="section-head"><h2>Preview calendar</h2><a href="/projects/">All projects →</a></div>
+      <div class="pv-cal">
+        {[...projects].sort((a, b) => (a.data.preview?.start?.getTime() ?? 9e15) - (b.data.preview?.start?.getTime() ?? 9e15)).map((p) => (
+          <a class="pv-cal-row" href={`/projects/${p.id}/`}>
+            <span class="pv-cal-name"><strong>{p.data.name}</strong><small>{p.data.type} · {p.data.area}</small></span>
+            <PreviewBadge d={p.data} variant="inline" />
+          </a>
+        ))}
       </div>
     </div>
   </section>

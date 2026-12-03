@@ -74,6 +74,19 @@ exit:
     - "Piccadilly Grand (407 units, CDL) nearby will be a direct resale comparison."
     - "Older, busier neighbourhood: some buyers won't like the setting."
     - "Compact two-tower site, so facility space is limited."
+preview:
+  status: tbc
+  note: "UOL is targeting the first half of 2027."
+priceCompare:
+  - { name: "The Orie (Toa Payoh)", psf: 2730, kind: "New launch", note: "Average to date" }
+  - { name: "The Continuum (Katong)", psf: 2723, kind: "New launch", note: "Average to date" }
+priceCompareSource: "EdgeProp transaction data; Farrer Park resale (incl. Piccadilly Grand) added once the price list is out"
+typicalSizes:
+  - { type: "1-bedroom", sqft: 500 }
+  - { type: "2-bedroom", sqft: 700 }
+  - { type: "3-bedroom", sqft: 950 }
+  - { type: "4-bedroom", sqft: 1250 }
+stacksNote: "We'll add a stack guide once the site plan is out. Two towers means the main question is which face of each tower you're on."
 ---
 
 ## What we're watching

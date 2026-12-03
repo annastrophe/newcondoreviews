@@ -1,0 +1,66 @@
+---
+// Prominent preview status. Server renders the state at build time; a small script
+// re-checks against today's date in the browser so "on now" / "past" stay correct between builds.
+interface Props { d: any; variant?: 'hero' | 'card' | 'inline' }
+const { d, variant = 'inline' } = Astro.props;
+const p = d.preview ?? { status: 'tbc' };
+const fmt = (x?: Date) => x ? x.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Singapore' }) : '';
+const fmtShort = (x?: Date) => x ? x.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', timeZone: 'Asia/Singapore' }) : '';
+const iso = (x?: Date) => x ? x.toISOString().slice(0, 10) : '';
+const range = p.start ? (p.end ? `${fmtShort(p.start)} – ${fmt(p.end)}` : fmt(p.start)) : '';
+// build-time state (browser script refines it)
+const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore' })); today.setHours(0, 0, 0, 0);
+let state = p.soldOut ? 'soldout' : p.status === 'tbc' || !p.start ? 'tbc' : p.status;
+if (!p.soldOut && p.start) {
+  const end = p.end ?? p.start;
+  if (today >= p.start && today <= end) state = 'live';
+  else if (today > end) state = 'past';
+}
+const labels: Record<string, string> = { tbc: 'Preview date TBC', target: 'Target preview', confirmed: 'Preview confirmed', live: 'Preview on now', past: 'Preview has ended', soldout: 'Sold out' };
+---
+<div
+  class={`pv pv-${variant} pv-${state}`}
+  data-pv
+  data-status={p.status}
+  data-start={iso(p.start)}
+  data-end={iso(p.end ?? p.start)}
+  data-booking={iso(p.booking)}
+  data-soldout={p.soldOut ? '1' : ''}
+>
+  <span class="pv-dot" aria-hidden="true"></span>
+  <div class="pv-body">
+    <span class="pv-label" data-pv-label>{labels[state]}</span>
+    {variant !== 'card' || state !== 'tbc' ? (
+      <span class="pv-date">
+        {state === 'soldout' ? (p.soldOutDate ? `Sold out ${fmt(p.soldOutDate)}` : 'All units sold') : range || (p.note ?? 'Dates not announced yet')}
+      </span>
+    ) : (<span class="pv-date">{d.previewDate}</span>)}
+    {variant === 'hero' && p.booking && state !== 'soldout' && <span class="pv-sub">Booking day: {fmt(p.booking)}</span>}
+    {variant === 'hero' && <span class="pv-sub" data-pv-countdown></span>}
+    {variant === 'hero' && p.note && state !== 'soldout' && <span class="pv-note">{p.note}</span>}
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  if (window.__pvInit) return; window.__pvInit = true;
+  const L = { tbc: 'Preview date TBC', target: 'Target preview', confirmed: 'Preview confirmed', live: 'Preview on now', past: 'Preview has ended', soldout: 'Sold out' };
+  const sg = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore' })); sg.setHours(0, 0, 0, 0);
+  const d = (s) => (s ? new Date(s + 'T00:00:00') : null);
+  document.querySelectorAll('[data-pv]').forEach((el) => {
+    const start = d(el.dataset.start), end = d(el.dataset.end), booking = d(el.dataset.booking);
+    let st = el.dataset.soldout ? 'soldout' : (!start || el.dataset.status === 'tbc') ? 'tbc' : el.dataset.status;
+    if (!el.dataset.soldout && start) { if (sg >= start && sg <= end) st = 'live'; else if (sg > end) st = 'past'; }
+    el.className = el.className.replace(/pv-(tbc|target|confirmed|live|past|soldout)/, 'pv-' + st);
+    const lbl = el.querySelector('[data-pv-label]'); if (lbl) lbl.textContent = L[st];
+    const cd = el.querySelector('[data-pv-countdown]');
+    if (cd) {
+      const days = (a) => Math.round((a - sg) / 864e5);
+      if (st === 'target' || st === 'confirmed') { const n = days(start); cd.textContent = n === 1 ? 'Starts tomorrow' : `Starts in ${n} days`; }
+      else if (st === 'live') { const n = days(end); cd.textContent = n === 0 ? 'Last day today' : `${n} day${n === 1 ? '' : 's'} left`; }
+      else if (st === 'past' && booking && booking >= sg) { const n = days(booking); cd.textContent = n === 0 ? 'Booking day is today' : `Booking day in ${n} day${n === 1 ? '' : 's'}`; }
+      else cd.textContent = '';
+    }
+  });
+})();
+</script>

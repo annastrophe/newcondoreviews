@@ -77,6 +77,21 @@ exit:
     - "1,056 units plus Chuan Park's 916 units next door: lots of comparable resale supply."
     - "Land cost close to the OCR record, so launch psf will be high for the area."
     - "Close to half the units are reported to be 2-bedders, which may compete with each other on resale."
+preview:
+  status: target
+  start: 2027-02-13
+  booking: 2027-02-27
+  note: "Target dates, as reported. Sing Holdings has said it plans to launch by Q1 2027."
+priceCompare:
+  - { name: "The Orie (Toa Payoh)", psf: 2730, kind: "New launch", note: "Average to date; similar land rate" }
+  - { name: "Lentor Central Residences", psf: 2222, kind: "New launch", note: "Average to date" }
+priceCompareSource: "EdgeProp transaction data; Lorong Chuan resale (incl. Chuan Park) added once the price list is out"
+typicalSizes:
+  - { type: "1-bedroom", sqft: 474 }
+  - { type: "2-bedroom", sqft: 650 }
+  - { type: "3-bedroom", sqft: 900 }
+  - { type: "4-bedroom", sqft: 1200 }
+stacksNote: "We'll add a stack-by-stack guide once the site plan is out. School distances vary by block here, so it will matter for P1."
 ---
 
 ## What we're watching

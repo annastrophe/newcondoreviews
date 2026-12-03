@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import PreviewBadge from '../../components/PreviewBadge.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
 const ld = {
@@ -33,7 +34,7 @@ const ld = {
               <td>{p.data.district} {p.data.area}</td>
               <td>{p.data.units}</td>
               <td>{p.data.landRate}</td>
-              <td>{p.data.previewDate}</td>
+              <td><PreviewBadge d={p.data} variant="inline" /></td>
             </tr>
           ))}
         </tbody>

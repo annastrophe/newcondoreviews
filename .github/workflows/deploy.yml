@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '5 16 * * *' # daily 00:05 SGT: refresh preview statuses
 
 permissions:
   contents: read

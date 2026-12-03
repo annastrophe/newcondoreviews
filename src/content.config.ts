@@ -34,6 +34,29 @@ const projects = defineCollection({
     comparables: z.array(z.object({ name: z.string(), psf: z.number(), note: z.string().optional(), self: z.boolean().optional() })).optional(),
     estimate: z.object({ low: z.number(), high: z.number(), basis: z.string() }).optional(),
     unitMix: z.array(z.object({ type: z.string(), units: z.number(), size: z.string().optional() })).optional(),
+    // ── preview status (drives the prominent preview badge) ──
+    preview: z.object({
+      status: z.enum(['tbc', 'target', 'confirmed']), // tbc = no date; target = reported/targeted; confirmed = developer-confirmed
+      start: z.coerce.date().optional(),
+      end: z.coerce.date().optional(),
+      booking: z.coerce.date().optional(),
+      soldOut: z.boolean().optional(),
+      soldOutDate: z.coerce.date().optional(),
+      note: z.string().optional(),
+    }).optional(),
+    // ── price vs nearby launches / resale ──
+    priceCompare: z.array(z.object({
+      name: z.string(),
+      psf: z.number(),
+      kind: z.enum(['New launch', 'Resale condo', 'Resale EC']),
+      note: z.string().optional(),
+    })).optional(),
+    priceCompareSource: z.string().optional(),
+    // ── affordability calculator inputs ──
+    typicalSizes: z.array(z.object({ type: z.string(), sqft: z.number() })).optional(),
+    // ── stack guide (fill once the site plan is out) ──
+    stacks: z.array(z.object({ stack: z.string(), facing: z.string(), good: z.string(), watch: z.string() })).optional(),
+    stacksNote: z.string().optional(),
     // ── review sections: quality, location, exit ──
     quality: z.object({
       summary: z.string(),

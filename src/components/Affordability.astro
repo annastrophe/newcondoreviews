@@ -1,0 +1,91 @@
+---
+// HDB upgrader affordability. Rules (checked Dec 2026): TDSR 55%; MSR 30% for ECs bought from
+// the developer; stress-test rate 4% p.a.; LTV 75% if tenure ≤30 yrs and ends by age 65
+// (min 5% cash), else 55% (min 10% cash); BSD tiers from 15 Feb 2023.
+interface Props { d: any }
+const { d } = Astro.props;
+const est = d.estimate;
+const psfMid = est ? Math.round((est.low + est.high) / 2) : 0;
+const sizes = d.typicalSizes ?? [];
+const isEC = d.type === 'EC';
+const id = 'aff-' + Math.random().toString(36).slice(2, 7);
+---
+{est && (
+  <section class="insight" id="afford">
+    <div class="insight-h"><span class="insight-ico" aria-hidden="true">⌂</span><h2>Can you afford it after selling your HDB?</h2></div>
+    <p class="insight-sum">A rough budget check for HDB upgraders. It uses the bank stress-test rules{isEC ? ', including the 30% mortgage servicing limit for ECs' : ''}. Treat it as a starting point and get an in-principle loan approval before you commit.</p>
+
+    <form class="aff" id={id} data-ec={isEC ? '1' : ''} data-psf={psfMid} data-sizes={JSON.stringify(sizes)} onsubmit="return false">
+      <div class="aff-grid">
+        <label>Household gross income / month<input name="inc" type="number" inputmode="numeric" value="12000" step="500" /></label>
+        <label>Other monthly debts (car, loans)<input name="debt" type="number" inputmode="numeric" value="0" step="100" /></label>
+        <label>Average age of buyers<input name="age" type="number" inputmode="numeric" value="38" min="21" max="64" /></label>
+        <label>Expected HDB selling price<input name="hdb" type="number" inputmode="numeric" value="650000" step="10000" /></label>
+        <label>Outstanding HDB loan<input name="hdbloan" type="number" inputmode="numeric" value="150000" step="5000" /></label>
+        <label>CPF used for HDB + accrued interest<input name="cpfused" type="number" inputmode="numeric" value="200000" step="5000" /></label>
+        <label>Current CPF OA balance<input name="cpfoa" type="number" inputmode="numeric" value="30000" step="5000" /></label>
+        <label>Cash savings for the purchase<input name="cash" type="number" inputmode="numeric" value="80000" step="5000" /></label>
+      </div>
+    </form>
+
+    <div class="aff-out" aria-live="polite">
+      <div class="stat-grid" style="margin:16px 0 8px">
+        <div class="stat"><span class="stat-k">Rough max price</span><span class="stat-v" data-o="max">—</span><span class="stat-u" data-o="limit"></span></div>
+        <div class="stat"><span class="stat-k">Max bank loan</span><span class="stat-v sm" data-o="loan">—</span><span class="stat-u" data-o="tenure"></span></div>
+        <div class="stat"><span class="stat-k">Cash + CPF after HDB sale</span><span class="stat-v sm" data-o="funds">—</span><span class="stat-u" data-o="split"></span></div>
+      </div>
+      <p class="small"><strong>At our estimated ~${psfMid.toLocaleString('en-SG')} psf:</strong></p>
+      <ul class="aff-fit" data-o="fit"></ul>
+      <p class="tiny">
+        Assumes this is your only property at the point of purchase (so no ABSD), a bank loan, BSD at current rates and about $3,000 in legal fees. Sale proceeds are after repaying your HDB loan and refunding CPF to your OA. Sizes are approximate until floor plans are out. Not financial advice.
+      </p>
+      <a class="btn accent" href={`/enquire/?mode=talk`}>Ask us to run your actual numbers</a>
+    </div>
+  </section>
+)}
+
+<script is:inline define:vars={{ id }}>
+(function () {
+  const f = document.getElementById(id); if (!f) return;
+  const root = f.closest('.insight');
+  const out = (k) => root.querySelector(`[data-o="${k}"]`);
+  const money = (n) => '$' + Math.round(n).toLocaleString('en-SG');
+  const bsd = (p) => { const t = [[180000, .01], [180000, .02], [640000, .03], [500000, .04], [1500000, .05], [Infinity, .06]]; let r = p, s = 0; for (const [band, rate] of t) { const x = Math.min(r, band); s += x * rate; r -= x; if (r <= 0) break; } return Math.floor(s); };
+  const pv = (pmt, rate, n) => pmt * (1 - Math.pow(1 + rate, -n)) / rate;
+  function calc() {
+    const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, Math.max(0, Number(x) || 0)]));
+    const isEC = !!f.dataset.ec, psf = Number(f.dataset.psf), sizes = JSON.parse(f.dataset.sizes || '[]');
+    const age = Math.min(64, Math.max(21, v.age || 38));
+    const tenure = Math.min(30, 65 - age);           // keeps 75% LTV
+    const ltv = tenure >= 5 ? 0.75 : 0.55;
+    const mPay = Math.max(0, Math.min(v.inc * 0.55 - v.debt, isEC ? v.inc * 0.30 : Infinity));
+    const maxLoanIncome = pv(mPay, 0.04 / 12, tenure * 12);
+    const cashFromSale = Math.max(0, v.hdb - v.hdbloan - v.cpfused);
+    const cpf = v.cpfoa + Math.min(v.cpfused, Math.max(0, v.hdb - v.hdbloan));
+    const cash = v.cash + cashFromSale;
+    const funds = cash + cpf;
+    const ok = (P) => {
+      const loan = Math.min(P * ltv, maxLoanIncome);
+      const need = P - loan + bsd(P) + 3000;
+      const minCash = P * (ltv === 0.75 ? 0.05 : 0.10);
+      return need <= funds && minCash <= cash;
+    };
+    let lo = 0, hi = 6e6;
+    for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; ok(mid) ? (lo = mid) : (hi = mid); }
+    const P = Math.floor(lo / 1000) * 1000;
+    const loan = Math.min(P * ltv, maxLoanIncome);
+    const incomeBound = P * ltv > maxLoanIncome + 1;
+    out('max').textContent = P > 0 ? money(P) : '—';
+    out('limit').textContent = P <= 0 ? '' : incomeBound ? `Limited by income (${isEC ? 'MSR 30%' : 'TDSR 55%'})` : 'Limited by cash/CPF for the downpayment';
+    out('loan').textContent = money(loan);
+    out('tenure').textContent = `${tenure}-yr tenure, stress-tested at 4%`;
+    out('funds').textContent = money(funds);
+    out('split').textContent = `${money(cash)} cash · ${money(cpf)} CPF`;
+    out('fit').innerHTML = sizes.length ? sizes.map((s) => {
+      const price = s.sqft * psf; const fits = price <= P;
+      return `<li class="${fits ? 'yes' : 'no'}"><span>${fits ? '✓' : '✕'}</span> ${s.type} (~${s.sqft.toLocaleString('en-SG')} sq ft) ≈ ${money(price)}</li>`;
+    }).join('') : `<li>Up to about ${Math.floor(P / psf).toLocaleString('en-SG')} sq ft</li>`;
+  }
+  f.addEventListener('input', calc); calc();
+})();
+</script>

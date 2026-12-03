@@ -9,6 +9,10 @@ import Gallery from '../../components/Gallery.astro';
 import Skyline from '../../components/Skyline.astro';
 import Tag from '../../components/Tag.astro';
 import Insights from '../../components/Insights.astro';
+import PreviewBadge from '../../components/PreviewBadge.astro';
+import PriceCompare from '../../components/PriceCompare.astro';
+import Affordability from '../../components/Affordability.astro';
+import StackGuide from '../../components/StackGuide.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -58,6 +62,7 @@ const ld = {
       <h1>{d.name}</h1>
       {d.formerName && <p class="muted small">Previously referred to as {d.formerName}</p>}
       <p class="lede muted" style="max-width:720px;font-size:19px">{d.summary}</p>
+      <PreviewBadge d={d} variant="hero" />
       <div style="max-width:720px;margin-top:20px"><Tracker stage={d.stage} big links={links} /></div>
     </div>
   </section>
@@ -67,7 +72,7 @@ const ld = {
         <Gallery images={d.images} />
         <Infographics d={d} only={['stats']} />
         <nav class="jump" aria-label="On this page">
-          <a href="#facts">Key facts</a>{d.quality && <a href="#quality">Quality</a>}{d.location && <a href="#location">Location</a>}{d.exit && <a href="#exit">Exit strategy</a>}<a href="#land">Land sale</a><a href="#coverage">Articles</a>
+          <a href="#facts">Key facts</a>{d.quality && <a href="#quality">Quality</a>}{d.location && <a href="#location">Location</a>}{d.exit && <a href="#exit">Exit strategy</a>}{d.priceCompare && <a href="#price">Price</a>}{d.estimate && <a href="#afford">Affordability</a>}<a href="#stacks">Stacks</a><a href="#land">Land sale</a><a href="#coverage">Articles</a>
         </nav>
         <h2 id="facts">Key facts</h2>
         <table class="facts" style="background:#fff">
@@ -78,6 +83,9 @@ const ld = {
         <div class="prose"><Content /></div>
 
         <Insights d={d} />
+        <PriceCompare d={d} />
+        <Affordability d={d} />
+        <StackGuide d={d} />
 
         <h2 id="land">The land sale in numbers</h2>
         <Infographics d={d} only={['bids', 'compare', 'estimate', 'mix']} />
