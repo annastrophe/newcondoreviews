@@ -8,6 +8,7 @@ import { SITE } from '../../config';
 import Infographics from '../../components/Infographics.astro';
 import Gallery from '../../components/Gallery.astro';
 import Tag from '../../components/Tag.astro';
+import Insights from '../../components/Insights.astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -70,7 +71,8 @@ if (d.faq?.length) {
         {d.stage === 2 && <><Gallery images={pd.images} /><Infographics d={pd} only={['stats', 'mix']} /></>}
         <div class="prose"><Content /></div>
         {d.stage === 1 && <Infographics d={pd} only={['estimate']} />}
-        {d.stage === 3 && <><Gallery images={pd.images} /><Infographics d={pd} only={['estimate', 'mix']} /></>}
+        {d.stage === 2 && <Insights d={pd} only={['quality', 'location']} />}
+        {d.stage === 3 && <><Insights d={pd} /><Gallery images={pd.images} /><Infographics d={pd} only={['estimate', 'mix']} /></>}
 
         {d.faq?.length && (
           <section class="prose">

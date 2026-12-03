@@ -8,6 +8,7 @@ import Infographics from '../../components/Infographics.astro';
 import Gallery from '../../components/Gallery.astro';
 import Skyline from '../../components/Skyline.astro';
 import Tag from '../../components/Tag.astro';
+import Insights from '../../components/Insights.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -65,7 +66,10 @@ const ld = {
       <div>
         <Gallery images={d.images} />
         <Infographics d={d} only={['stats']} />
-        <h2>Key facts</h2>
+        <nav class="jump" aria-label="On this page">
+          <a href="#facts">Key facts</a>{d.quality && <a href="#quality">Quality</a>}{d.location && <a href="#location">Location</a>}{d.exit && <a href="#exit">Exit strategy</a>}<a href="#land">Land sale</a><a href="#coverage">Articles</a>
+        </nav>
+        <h2 id="facts">Key facts</h2>
         <table class="facts" style="background:#fff">
           <tbody>{rows.filter(([, v]) => v).map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
         </table>
@@ -73,10 +77,12 @@ const ld = {
 
         <div class="prose"><Content /></div>
 
-        <h2>The land sale in numbers</h2>
+        <Insights d={d} />
+
+        <h2 id="land">The land sale in numbers</h2>
         <Infographics d={d} only={['bids', 'compare', 'estimate', 'mix']} />
 
-        <h2>Our coverage</h2>
+        <h2 id="coverage">Our coverage</h2>
         <ul class="list-plain">
           {[1, 2, 3, 4].map((n) => {
             const a = articles.find((x) => x.data.stage === n);

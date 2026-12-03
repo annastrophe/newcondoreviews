@@ -37,6 +37,46 @@ comparables:
   - { name: "Chuan Grove plot 2", psf: 1331, note: "Sep 2025", self: true }
   - { name: "Lakeside Drive (2025)", psf: 1132, note: "OCR" }
 estimate: { low: 2650, high: 2850, basis: "The Orie launched at about 2.0× a similar land rate; a 1,056-unit launch may price its first phase lower" }
+quality:
+  summary: "Sing Holdings is a long-established mid-sized developer with an award-winning record; Sunway is a large Malaysian group active in Singapore through joint ventures."
+  team:
+    - { role: "Developers", name: "Sing Holdings (65%) and Sunway Developments (35%)" }
+    - { role: "Architect", name: "Not yet announced" }
+    - { role: "Main contractor", name: "Not yet announced" }
+  track:
+    - { name: "North Gaia EC, Yishun", note: "Sing Holdings. Its sales drove a record profit for the group in 2025." }
+    - { name: "Parc Botannia, Sengkang (735 units)", note: "Sing Holdings. Awarded BCA Green Mark Gold Plus and CONQUAS certification." }
+    - { name: "The Laurels, Cairnhill", note: "Sing Holdings. Won a FIABCI Singapore Property Award." }
+    - { name: "Novo Place EC, Tengah", note: "Sunway with Hoi Hup." }
+location:
+  summary: "A quiet residential pocket on the Circle Line, one stop from both Bishan and Serangoon, with a strong cluster of schools."
+  schools:
+    - { name: "St Gabriel's Primary School", level: "Primary", dist: "Within 1km (reported ~0.2km)" }
+    - { name: "Yangzheng, Zhonghua, CHIJ Our Lady of Good Counsel, Kuo Chuan Presbyterian", level: "Primary", dist: "Within 1km of the neighbouring Chuan Park for most blocks; check yours" }
+    - { name: "Nanyang Junior College", level: "JC", dist: "Within 1km of Lorong Chuan station" }
+    - { name: "Australian International School", level: "International", dist: "About 0.4km" }
+  schoolsNote: "School distances vary noticeably block by block here. Check OneMap for your exact stack."
+  transport:
+    - { name: "Lorong Chuan MRT (Circle Line)", dist: "About 3–5 minutes on foot" }
+    - { name: "Bishan (NSL) and Serangoon (NEL) interchanges", dist: "1 stop each" }
+  amenities:
+    - { name: "NEX (Serangoon)", note: "Regional mall one stop away" }
+    - { name: "Junction 8 (Bishan)", note: "One stop away" }
+  upcoming:
+    - { name: "Circle Line Stage 6", when: "Loop closed July 2026", note: "Direct Circle Line trips to HarbourFront and the south without changing." }
+    - { name: "North-South Corridor", when: "Completes in phases from 2027", note: "Runs nearby through Marymount and Bishan." }
+    - { name: "Bishan town centre", when: "Long term (Master Plan 2025)", note: "Earmarked for future transformation." }
+exit:
+  summary: "Central-ish location, school cluster and MRT access give a broad resale pool. The concern is volume: 1,056 units here plus 916 at Chuan Park next door."
+  pools:
+    - { who: "Upgraders from Serangoon, Ang Mo Kio, Bishan and Hougang", depth: "Deep", why: "Large mature HDB towns nearby with high HDB resale values." }
+    - { who: "Families targeting the school cluster", depth: "Deep", why: "Several sought-after primary schools and Nanyang JC nearby." }
+    - { who: "Tenants (incl. international school families)", depth: "Moderate", why: "Circle Line access and the Australian International School support rental demand." }
+    - { who: "Investors", depth: "Moderate", why: "A broad unit mix including 1- and 2-bedders." }
+  risks:
+    - "1,056 units plus Chuan Park's 916 units next door: lots of comparable resale supply."
+    - "Land cost close to the OCR record, so launch psf will be high for the area."
+    - "Close to half the units are reported to be 2-bedders, which may compete with each other on resale."
 ---
 
 ## What we're watching

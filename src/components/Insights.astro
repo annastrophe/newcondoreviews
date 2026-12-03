@@ -1,0 +1,77 @@
+---
+// Three review sections: Quality, Location, Exit strategy.
+interface Props { d: any; only?: ('quality' | 'location' | 'exit')[]; headingLevel?: 'h2' | 'h3' }
+const { d, only = ['quality', 'location', 'exit'] } = Astro.props;
+const q = d.quality, l = d.location, x = d.exit;
+const want = (k: string) => only.includes(k as any);
+const depthOrder = { Deep: 0, Moderate: 1, Thin: 2 } as const;
+---
+{want('quality') && q && (
+  <section class="insight" id="quality">
+    <div class="insight-h"><span class="insight-ico" aria-hidden="true">◆</span><h2>Quality: who's building it</h2></div>
+    <p class="insight-sum">{q.summary}</p>
+    <div class="team">
+      {q.team.map((t: any) => (
+        <div class="team-card"><span class="stat-k">{t.role}</span><strong>{t.name}</strong>{t.note && <small>{t.note}</small>}</div>
+      ))}
+    </div>
+    <h3>Track record</h3>
+    <ul class="track">
+      {q.track.map((t: any) => <li><strong>{t.name}</strong><span>{t.note}</span></li>)}
+    </ul>
+  </section>
+)}
+
+{want('location') && l && (
+  <section class="insight" id="location">
+    <div class="insight-h"><span class="insight-ico" aria-hidden="true">◎</span><h2>Location: schools, transport, amenities</h2></div>
+    <p class="insight-sum">{l.summary}</p>
+    <div class="loc-grid">
+      <div class="loc-col">
+        <h3>Schools</h3>
+        <ul class="loc-list">
+          {l.schools.map((s: any) => (
+            <li><span class={`lvl lvl-${s.level.toLowerCase()}`}>{s.level}</span><div><strong>{s.name}</strong><small>{s.dist}</small></div></li>
+          ))}
+        </ul>
+        {l.schoolsNote && <p class="tiny">{l.schoolsNote}</p>}
+      </div>
+      <div class="loc-col">
+        <h3>Getting around</h3>
+        <ul class="loc-list">
+          {l.transport.map((t: any) => <li><span class="lvl lvl-mrt">Rail</span><div><strong>{t.name}</strong><small>{t.dist}</small></div></li>)}
+        </ul>
+        <h3>Daily needs</h3>
+        <ul class="loc-list">
+          {l.amenities.map((a: any) => <li><span class="lvl lvl-amen">Near</span><div><strong>{a.name}</strong><small>{a.note}</small></div></li>)}
+        </ul>
+      </div>
+    </div>
+    {l.upcoming?.length > 0 && (
+      <>
+        <h3>What's changing nearby</h3>
+        <ul class="timeline">
+          {l.upcoming.map((u: any) => <li><strong>{u.when} · {u.name}</strong>{u.note}</li>)}
+        </ul>
+      </>
+    )}
+  </section>
+)}
+
+{want('exit') && x && (
+  <section class="insight" id="exit">
+    <div class="insight-h"><span class="insight-ico" aria-hidden="true">↗</span><h2>Exit strategy: who buys it from you later</h2></div>
+    <p class="insight-sum">{x.summary}</p>
+    <div class="pools">
+      {[...x.pools].sort((a: any, b: any) => depthOrder[a.depth as 'Deep'] - depthOrder[b.depth as 'Deep']).map((p: any) => (
+        <div class={`pool depth-${p.depth.toLowerCase()}`}>
+          <div class="pool-top"><strong>{p.who}</strong><span class="depth"><i class="bars-ico" aria-hidden="true"><b /><b /><b /></i>{p.depth} pool</span></div>
+          <p>{p.why}</p>
+        </div>
+      ))}
+    </div>
+    <h3>What could make it harder to sell</h3>
+    <ul class="risks">{x.risks.map((r: string) => <li>{r}</li>)}</ul>
+    <p class="tiny">Our view, based on the land sale, nearby supply and published plans. Not a forecast of prices.</p>
+  </section>
+)}

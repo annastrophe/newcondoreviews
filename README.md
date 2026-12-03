@@ -59,3 +59,11 @@ They show on the project page and on stage 2 and 3 articles. Only use images you
 ## Infographics
 
 Charts are generated from these project fields: `bidList`, `bidNote`, `comparables`, `estimate`, `unitMix`. Edit the numbers and the charts update.
+
+## Review sections: Quality, Location, Exit strategy
+
+Each project file can carry `quality`, `location` and `exit` blocks (see `src/content.config.ts`). They render on the project page, on stage 2 articles (quality + location) and on stage 3 reviews (all three).
+
+- `quality`: summary, `team` (developer / architect / contractor, mark unconfirmed ones `note: reported`), `track` (past projects with a one-line outcome)
+- `location`: summary, `schools` (level Primary/Secondary/JC/International + distance), `transport`, `amenities`, `upcoming` (transformations with timing)
+- `exit`: summary, `pools` (who buys/rents later, depth Deep/Moderate/Thin, why), `risks`
