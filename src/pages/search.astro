@@ -8,7 +8,7 @@ const groups = [
   { key: 'type', label: 'Type', values: ['Condo', 'EC', 'Mixed-use'] },
   { key: 'region', label: 'Region', values: ['CCR', 'RCR', 'OCR'] },
   { key: 'area', label: 'Area', values: uniq(projects.map((p) => p.data.area)) },
-  { key: 'stage', label: 'Article stage', values: Object.values(STAGES).map((s) => s.label) },
+  { key: 'stage', label: 'Coverage stage', values: Object.values(STAGES).map((s) => s.label) },
   { key: 'status', label: 'Project status', values: ['Land sold', 'Details confirmed', 'Preview', 'Launched'] },
 ];
 const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -77,7 +77,7 @@ const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     function score(it, terms) {
       if (!terms.length) return 1;
       const fields = [
-        [norm(it.title), 6], [norm(it.project + ' ' + it.aka), 8], [norm(it.type + ' ' + it.region + ' ' + it.area + ' ' + it.district + ' ' + it.stage + ' ' + it.status), 5],
+        [norm(it.title), 6], [norm(it.project + ' ' + it.aka), 8], [norm(it.type + ' ' + it.region + ' ' + it.area + ' ' + it.district + ' ' + it.stages.join(' ') + ' ' + it.status), 5],
         [norm(it.developer), 4], [norm(it.desc), 3], [norm(it.text), 1],
       ];
       let total = 0;
@@ -97,7 +97,7 @@ const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       const terms = q.split(/\s+/).filter(Boolean);
       const out = items
         .filter((it) => state.show === 'all' || it.kind === state.show)
-        .filter((it) => Object.entries(state.f).every(([k, set]) => !set.size || set.has(it[k])))
+        .filter((it) => Object.entries(state.f).every(([k, set]) => !set.size || (k === 'stage' ? it.stages.some((x) => set.has(x)) : set.has(it[k]))))
         .map((it) => ({ it, s: score(it, terms) }))
         .filter((x) => x.s > 0)
         .sort((a, b) => b.s - a.s || (a.it.kind === 'Project' ? -1 : 1) || b.it.date.localeCompare(a.it.date));
@@ -111,7 +111,7 @@ const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           <a class="result-t" href="${it.url}">${esc(it.title)}</a>
           <p class="small muted">${esc(it.desc)}</p>
           <p class="tiny">${it.kind === 'Article' ? esc(it.project) + ' · ' : ''}Preview: ${esc(it.preview)}</p>
-        </li>`).join('') : '<li class="result"><strong>No matches.</strong> <span class="muted">Try fewer words or clear a filter.</span></li>';
+        </li>`).join('') : (state.f.stage?.has('Launch-day results') ? '<li class="result"><strong>No launch-day results yet.</strong> <span class="muted">None of the projects we track has launched yet. Results go up the week after each launch weekend.</span></li>' : '<li class="result"><strong>No matches.</strong> <span class="muted">Try fewer words or clear a filter.</span></li>');
       chips.forEach((c) => c.setAttribute('aria-pressed', String(!!state.f[c.dataset.key]?.has(c.dataset.val))));
       segs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === state.show)));
       const p = new URLSearchParams();
