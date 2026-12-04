@@ -21,6 +21,9 @@ stage: 2
 status: Details confirmed
 sortDate: 2027-01-10
 summary: The first EC in Bukit Panjang in about 15 years. Two towers, around 302 homes, by the same developer and in the same tender round as Wynwood Grand.
+mrtWalk: "Near Jelapang LRT"
+bedrooms: "3–5BR"
+topYear: "TOP ~2029–30"
 updated: 2026-12-03
 bidList:
   - { name: "CDL (winner)", psf: 771 }

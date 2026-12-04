@@ -21,6 +21,9 @@ stage: 3
 status: Preview
 sortDate: 2026-12-11
 summary: Woodlands' first new EC in about a decade, low-rise at 8 storeys, on land that set an EC price record. One of the last ECs on the 5-year MOP.
+mrtWalk: "5 min to Woodlands South MRT"
+bedrooms: "3–5BR"
+topYear: "TOP 2030"
 updated: 2026-12-03
 bidList:
   - { name: "CDL (winner)", psf: 782 }

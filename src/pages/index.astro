@@ -39,18 +39,11 @@ const fmt = (d: Date) => d.toLocaleDateString('en-SG', { day: 'numeric', month: 
 
   <section class="block" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head"><h2>Land rates at a glance</h2><a href="/news/#stage-1">Land sale reports →</a></div>
-      <div class="grid-chart">
+      <div class="section-head"><h2>Expected prices at a glance</h2><a href="/projects/">Compare projects →</a></div>
+      <div>
         <BarChart
-          title="What developers paid for the land"
-          subtitle="Winning bid, $ per sq ft per plot ratio. The land rate sets the floor for the launch price."
-          rows={projects.filter((p) => p.data.bidList?.length).sort((a, b) => b.data.bidList![0].psf - a.data.bidList![0].psf).map((p) => ({ label: p.data.name, sub: `${p.data.type} · ${p.data.area}`, value: p.data.bidList![0].psf }))}
-          format={(n) => `$${n.toLocaleString('en-SG')}`}
-          source="URA / HDB tender results"
-        />
-        <BarChart
-          title="Our launch price estimates"
-          subtitle="Midpoint of our estimated average launch price, $ psf. Estimates only, before price lists."
+          title="Expected average price per square foot"
+          subtitle="Midpoint of our estimate, based on what the developer paid for the land and how recent launches priced. Replaced with actual prices once price lists are out."
           rows={projects.filter((p) => p.data.estimate).sort((a, b) => (b.data.estimate!.low + b.data.estimate!.high) - (a.data.estimate!.low + a.data.estimate!.high)).map((p) => ({ label: p.data.name, sub: `$${p.data.estimate!.low.toLocaleString('en-SG')}–${p.data.estimate!.high.toLocaleString('en-SG')}`, value: Math.round((p.data.estimate!.low + p.data.estimate!.high) / 2) }))}
           format={(n) => `~$${n.toLocaleString('en-SG')}`}
           source="NCR estimates from land rates and recent launches"

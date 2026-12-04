@@ -21,6 +21,9 @@ stage: 2
 status: Details confirmed
 sortDate: 2027-03-15
 summary: A rare city-fringe government land site, two 28-storey towers near Farrer Park MRT. Nine developers bid for it, among the most competitive tenders of 2025.
+mrtWalk: "4 min to Farrer Park MRT"
+bedrooms: "1–5BR"
+topYear: "TOP ~2030"
 updated: 2026-12-03
 bidList:
   - { name: "UOL, SingLand, Kheng Leong (winner)", psf: 1338 }

@@ -27,6 +27,10 @@ const projects = defineCollection({
     status: z.enum(['Land sold', 'Details confirmed', 'Preview', 'Launched']),
     sortDate: z.coerce.date(), // expected preview, for ordering
     summary: z.string(),
+    // short buyer-facing facts for cards
+    mrtWalk: z.string().optional(),   // e.g. "5 min to Woodlands South MRT"
+    bedrooms: z.string().optional(),  // e.g. "3–5BR"
+    topYear: z.string().optional(),   // e.g. "TOP 2030"
     updated: z.coerce.date(),
     // ── infographic data ──
     bidList: z.array(z.object({ name: z.string(), psf: z.number(), note: z.string().optional() })).optional(),

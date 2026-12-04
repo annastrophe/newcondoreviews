@@ -22,6 +22,9 @@ stage: 2
 status: Details confirmed
 sortDate: 2027-02-13
 summary: Two adjoining government land plots combined into one 1,056-home project, a short walk from Lorong Chuan MRT. The first new GLS project in the area since The Scala.
+mrtWalk: "3 min to Lorong Chuan MRT"
+bedrooms: "1–5BR"
+topYear: "TOP ~2030–31"
 updated: 2026-12-03
 bidList:
   - { name: "Sing Holdings–Sunway (winner, plot 1)", psf: 1376 }

@@ -471,3 +471,7 @@ a.tag:hover { filter: brightness(.96); text-decoration: underline; }
 .lb button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; font-size: 34px; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; line-height: 1; }
 .lb button:hover { background: rgba(255,255,255,.25); }
 .lb-x { top: 16px; right: 16px; } .lb-prev { left: 16px; } .lb-next { right: 16px; }
+.card-facts { margin: -4px 0 2px; font-size: 14px; font-weight: 600; color: var(--navy); }
+.card-photo::after { background: linear-gradient(90deg, rgba(19,36,61,.92) 0%, rgba(19,36,61,.7) 45%, rgba(19,36,61,.15) 85%); }
+.card-photo-stat, .card-photo-stat small { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.card-photo-stat small { color: #e3eefb; font-weight: 500; }

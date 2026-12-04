@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import PreviewBadge from '../../components/PreviewBadge.astro';
+import { priceInfo } from '../../lib/price';
+const priceCell = (d: any) => { const pr = priceInfo(d); if (!pr) return 'TBC'; const t = pr.official ? '' : '~'; return t + pr.psf + (pr.from ? ' · from ' + pr.from : ''); };
 
 const projects = (await getCollection('projects')).sort((a, b) => +a.data.sortDate - +b.data.sortDate);
 const ld = {
@@ -14,7 +16,7 @@ const ld = {
   })),
 };
 ---
-<Base title="Upcoming New Launch Condos & ECs in Singapore" description="Every upcoming Singapore new launch condo and EC we track, with land price, unit count, developer and preview date." jsonLd={ld}>
+<Base title="Upcoming New Launch Condos & ECs in Singapore" description="Every upcoming Singapore new launch condo and EC we track, with expected price, MRT access, unit count and preview date." jsonLd={ld}>
   <section class="article-head">
     <div class="wrap">
       <p class="eyebrow">Directory</p>
@@ -25,7 +27,7 @@ const ld = {
   <section class="block" style="padding-top:8px">
     <div class="wrap">
       <table class="facts" style="margin-bottom:36px;background:#fff">
-        <thead><tr><th style="width:auto">Project</th><th style="width:auto">Type</th><th style="width:auto">Area</th><th style="width:auto">Homes</th><th style="width:auto">Land (psf ppr)</th><th style="width:auto">Preview</th></tr></thead>
+        <thead><tr><th style="width:auto">Project</th><th style="width:auto">Type</th><th style="width:auto">Area</th><th style="width:auto">Homes</th><th style="width:auto">Expected price</th><th style="width:auto">Nearest MRT</th><th style="width:auto">Preview</th></tr></thead>
         <tbody>
           {projects.map((p) => (
             <tr>
@@ -33,7 +35,7 @@ const ld = {
               <td>{p.data.type}</td>
               <td>{p.data.district} {p.data.area}</td>
               <td>{p.data.units}</td>
-              <td>{p.data.landRate}</td>
+              <td>{priceCell(p.data)}</td><td>{p.data.mrtWalk ?? p.data.nearestMrt}</td>
               <td><PreviewBadge d={p.data} variant="inline" /></td>
             </tr>
           ))}

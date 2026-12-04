@@ -3,26 +3,30 @@ import Tracker from './Tracker.astro';
 import Cover from './Cover.astro';
 import Tag from './Tag.astro';
 import PreviewBadge from './PreviewBadge.astro';
+import { priceInfo } from '../lib/price';
 interface Props { p: any; i?: number }
 const { p, i = 1 } = Astro.props;
 const d = p.data;
+const pr = priceInfo(d);
+const big = pr ? (pr.from ? `${pr.official ? '' : '~'}${pr.from}` : `${pr.official ? '' : '~'}${pr.psf}`) : 'Price TBC';
+const sub = pr ? `${pr.official ? 'From' : 'Est. from'}${pr.from ? ` · ${pr.fromType}` : ''} · ${pr.official ? '' : '~'}${pr.psf} avg` : 'Price list not out yet';
+const facts = [d.mrtWalk, d.bedrooms, `${d.units} homes`, d.topYear].filter(Boolean).join(' · ');
 ---
 <a class="card has-cover" href={`/projects/${p.id}/`} data-type={d.type} data-region={d.region} data-status={d.status} data-area={d.area}>
   {d.images?.length ? (
-    <div class="card-photo"><img src={d.images[0].src} alt={d.images[0].alt} loading="lazy" /><span class="card-photo-stat">{d.landRate} <small>psf ppr land · {d.units} homes</small></span></div>
+    <div class="card-photo"><img src={d.images[0].src} alt={d.images[0].alt} loading="lazy" /><span class="card-photo-stat">{big} <small>{sub}</small></span></div>
   ) : (
-    <Cover name={d.name} type={d.type} area={d.area} stat={d.landRate} statLabel={`psf ppr land · ${d.units} homes`} seed={i + 3} />
+    <Cover name={d.name} type={d.type} area={d.area} stat={big} statLabel={sub} seed={i + 3} />
   )}
   <div class="card-body">
     <div class="tags">
       <Tag kind="type" value={d.type} link={false} />
       <Tag kind="region" value={d.region} link={false} />
       <Tag kind="area" value={d.area} label={`${d.district} · ${d.area}`} link={false} />
-      <Tag kind="status" value={d.status} link={false} />
     </div>
     <h3>{d.name}</h3>
+    <p class="card-facts">{facts}</p>
     <p class="small muted" style="margin:0">{d.summary}</p>
-    <div class="meta">{d.developer.split(/[,(]/)[0].trim()} · {d.bids ? `${d.bids} bids` : ''}</div>
     <PreviewBadge d={d} variant="card" />
     <Tracker stage={d.stage} />
   </div>

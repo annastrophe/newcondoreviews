@@ -22,6 +22,9 @@ stage: 3
 status: Preview
 sortDate: 2027-01-16
 summary: The first private launch in the new Chencharu estate. 875 homes above a mall, a hawker centre and an air-conditioned bus interchange, a short walk from Khatib MRT.
+mrtWalk: "Under 500m to Khatib MRT"
+bedrooms: "2–5BR"
+topYear: "TOP ~2030–31"
 updated: 2026-12-03
 bidList:
   - { name: "Evia, Gamuda, Ho Lee (winner)", psf: 980 }
