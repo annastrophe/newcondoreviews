@@ -8,7 +8,7 @@ region: OCR
 address: Lentor Central
 developer: GuocoLand, Intrepid Investments (Hong Leong Holdings) and TID Residential
 tenure: 99-year leasehold
-units: About 553 (developer said up to 562 at tender)
+units: "553"
 unitTypes: To be announced
 nearestMrt: "Lentor (Thomson-East Coast Line), next to Lentor Modern"
 landPrice: $657.1 million
@@ -20,10 +20,12 @@ previewDate: "Target: 20 Feb 2027"
 stage: 1
 status: Land sold
 sortDate: 2027-02-20
-summary: "The eighth and last GLS site released so far in Lentor Hills, beside Lentor MRT and Lentor Modern. Its land rate is the highest in the estate by a clear margin, so expect the priciest Lentor launch yet."
+summary: "553 homes in three towers on the eighth and last GLS site released so far in Lentor Hills, beside Lentor MRT and Lentor Modern. Its land rate is the highest in the estate by a clear margin, so expect the priciest Lentor launch yet."
 mrtWalk: "Near Lentor MRT"
 topYear: "TOP TBC"
 updated: 2026-12-05
+images:
+  - { src: "/projects/lentor-signature/site-view.jpg", alt: "Aerial view of the Lentor Signature site at Lentor Central, with Lentor Modern and neighbouring condos", credit: "Site view from the developer's virtual tour" }
 bidList:
   - { name: "GuocoLand, Intrepid, TID (winner)", psf: 1278 }
   - { name: "Frasers, Sekisui House, Soilbuild", psf: 1208 }
@@ -55,7 +57,7 @@ preview:
   status: target
   start: 2027-02-20
   note: "Estimated preview date in the market (as of Dec 2026). The developer hasn't confirmed it."
-stacksNote: "Three towers of about 27 storeys. The developer says most units will face the landed estate or the Lower Seletar and Lower Peirce reservoirs. We'll add a stack guide once the site plan is out."
+stacksNote: "Three towers: two of 26 storeys and one of 27, on a 171,424 sq ft site. The developer says most units will face the landed estate or the Lower Seletar and Lower Peirce reservoirs. We'll add a stack guide once the site plan is out."
 ---
 
 ## What we're watching

@@ -8,13 +8,13 @@ region: CCR
 address: 491 River Valley Road (former Valley Point and Fraser Suites Singapore)
 developer: Frasers Property (51%) and Mitsubishi Estate (49%)
 tenure: 999-year leasehold
-units: About 407
+units: "407"
 unitTypes: Homes and sky villas; a separate 184-unit Fraser Suites is not for sale
 nearestMrt: "Great World (Thomson-East Coast Line), nearby"
 landPrice: "No tender (own site)"
 landRate: "—"
 landDate: "Redevelopment announced 30 Sep 2026"
-expectedTop: Around 2031 (developer target)
+expectedTop: "Jun 2030 (sales listing); the developers' announcement said 2031"
 previewDate: "Target: 20 Feb 2027"
 stage: 1
 status: Land sold
