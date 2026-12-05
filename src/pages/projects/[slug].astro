@@ -90,8 +90,17 @@ const ld = {
         <Affordability d={d} />
         <StackGuide d={d} />
 
-        <h2 id="land">The land sale in numbers</h2>
-        <Infographics d={d} only={['bids', 'compare', 'estimate', 'mix']} />
+        {(d.bidList?.length || d.comparables?.length || d.estimate || d.unitMix?.length) ? (
+          <>
+            <h2 id="land">The land sale in numbers</h2>
+            <Infographics d={d} only={['bids', 'compare', 'estimate', 'mix']} />
+          </>
+        ) : (
+          <>
+            <h2 id="land">The site</h2>
+            <p class="muted">No land tender for this project: {d.landDate}. We'll add price comparisons once the developer releases prices.</p>
+          </>
+        )}
 
         <h2 id="coverage">Our coverage</h2>
         <ul class="list-plain">

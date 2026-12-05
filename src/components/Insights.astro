@@ -15,10 +15,12 @@ const depthOrder = { Deep: 0, Moderate: 1, Thin: 2 } as const;
         <div class="team-card"><span class="stat-k">{t.role}</span><strong>{t.name}</strong>{t.note && <small>{t.note}</small>}</div>
       ))}
     </div>
-    <h3>Track record</h3>
-    <ul class="track">
-      {q.track.map((t: any) => <li><strong>{t.name}</strong><span>{t.note}</span></li>)}
-    </ul>
+    {q.track.length > 0 && <h3>Track record</h3>}
+    {q.track.length > 0 && (
+      <ul class="track">
+        {q.track.map((t: any) => <li><strong>{t.name}</strong><span>{t.note}</span></li>)}
+      </ul>
+    )}
   </section>
 )}
 

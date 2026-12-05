@@ -16,7 +16,7 @@ landRate: "$1,338"
 landDate: 9 Oct 2025 (awarded Oct 2025)
 bids: "9"
 expectedTop: Around 2030
-previewDate: "Expected: 1H 2027"
+previewDate: "Target: March 2027"
 stage: 2
 status: Details confirmed
 sortDate: 2027-03-15
@@ -24,7 +24,7 @@ summary: A rare city-fringe government land site, two 28-storey towers near Farr
 mrtWalk: "4 min to Farrer Park MRT"
 bedrooms: "1–5BR"
 topYear: "TOP ~2030"
-updated: 2026-12-03
+updated: 2026-12-05
 bidList:
   - { name: "UOL, SingLand, Kheng Leong (winner)", psf: 1338 }
   - { name: "ABR, LWH, Macly, RP Ventures, Wee Hur", psf: 1324 }
@@ -79,7 +79,7 @@ exit:
     - "Compact two-tower site, so facility space is limited."
 preview:
   status: tbc
-  note: "UOL is targeting the first half of 2027."
+  note: "Market target is March 2027 (as of Dec 2026). UOL has said first half of 2027; no exact date yet."
 priceCompare:
   - { name: "The Orie (Toa Payoh)", psf: 2730, kind: "New launch", note: "Average to date" }
   - { name: "The Continuum (Katong)", psf: 2723, kind: "New launch", note: "Average to date" }

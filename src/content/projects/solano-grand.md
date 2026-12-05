@@ -15,16 +15,16 @@ landRate: "$771"
 landDate: 5 Aug 2025 (awarded 26 Aug 2025)
 bids: "5"
 expectedTop: Around 2029–2030
-previewDate: "Expected: mid-Jan 2027"
+previewDate: "Target: 8 Jan 2027"
 bookingDate: "Expected: Feb 2027"
 stage: 2
 status: Details confirmed
-sortDate: 2027-01-10
+sortDate: 2027-01-08
 summary: The first EC in Bukit Panjang in about 15 years. Two towers, around 302 homes, by the same developer and in the same tender round as Wynwood Grand.
 mrtWalk: "Near Jelapang LRT"
 bedrooms: "3–5BR"
 topYear: "TOP ~2029–30"
-updated: 2026-12-03
+updated: 2026-12-05
 bidList:
   - { name: "CDL (winner)", psf: 771 }
 bidNote: "5 bids received. Only the top bid has been widely reported."
@@ -78,8 +78,9 @@ exit:
     - "Only about 302 units, so there will be few resale transactions to benchmark against."
     - "Older nearby ECs and condos (e.g. Blossom Residences) will be cheaper alternatives."
 preview:
-  status: tbc
-  note: "Expected around mid-January 2027; CDL hasn't confirmed dates."
+  status: target
+  start: 2027-01-08
+  note: "Target preview date as reported in the market (Dec 2026). CDL hasn't published the dates yet."
 priceCompare:
   - { name: "Aurelle of Tampines (EC)", psf: 1767, kind: "New launch", note: "Average to date" }
   - { name: "Otto Place (EC, Tengah)", psf: 1757, kind: "New launch", note: "Average to date" }

@@ -4,11 +4,12 @@ description: "What UOL and its partners have released on Dorset Gardens: about 4
 project: dorset-gardens
 stage: 2
 date: 2026-12-03
+updated: 2026-12-05
 faq:
   - q: How many units does Dorset Gardens have?
     a: About 425 to 428 homes in two 28-storey towers. The final count will be in the sales brochure.
   - q: When does Dorset Gardens launch?
-    a: UOL is targeting the first half of 2027, with some reports pointing to a preview in the first quarter.
+    a: UOL is targeting the first half of 2027. As of December 2026 the market target for the preview is March 2027, with no exact date yet.
   - q: Which MRT is closest to Dorset Gardens?
     a: Farrer Park on the North East Line, about a 4-minute walk.
 sources:
@@ -37,7 +38,7 @@ The Dorset Road site now has a name: **Dorset Gardens**. Details are still at an
 
 ## Still targets
 
-- **Launch:** first half of 2027, with a preview possibly in the first quarter
+- **Launch:** first half of 2027; preview targeted for March 2027 (updated December 2026)
 - **Completion:** around 2030
 
 ## What the details tell you

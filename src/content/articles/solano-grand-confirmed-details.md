@@ -4,13 +4,14 @@ description: "What's known about Solano Grand so far: around 302 homes in two 26
 project: solano-grand
 stage: 2
 date: 2026-12-03
+updated: 2026-12-05
 faq:
   - q: How many units does Solano Grand have?
     a: About 302, based on the development application and the developer's sales briefing. The original tender estimate was about 295.
   - q: Which MRT or LRT is nearest to Solano Grand?
     a: Jelapang LRT on the Bukit Panjang LRT line. The nearest MRT interchange is Bukit Panjang on the Downtown Line, reached by LRT or bus.
   - q: When does Solano Grand preview?
-    a: The preview and e-application window is expected around mid-January 2027. CDL has not confirmed final dates.
+    a: The preview is now targeted for 8 January 2027 (market target as of December 2026). CDL has not published final dates.
 sources:
   - title: "PropertyNet – Solano Grand EC first look"
     url: https://propertynet.sg/new-launch-condos/solano-grand/
@@ -37,7 +38,7 @@ CDL has started marketing its Senja Close EC as **Solano Grand**. Details are th
 
 ## Still estimates
 
-- **Preview and e-application:** expected around mid-January 2027
+- **Preview and e-application:** targeted to start 8 January 2027 (updated December 2026; CDL yet to confirm)
 - **Booking:** expected around February 2027
 - **Completion:** around 2029 to 2030
 

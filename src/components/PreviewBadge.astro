@@ -32,7 +32,7 @@ const labels: Record<string, string> = { tbc: 'Preview date TBC', target: 'Targe
     <span class="pv-label" data-pv-label>{labels[state]}</span>
     {variant !== 'card' || state !== 'tbc' ? (
       <span class="pv-date">
-        {state === 'soldout' ? (p.soldOutDate ? `Sold out ${fmt(p.soldOutDate)}` : 'All units sold') : range || (p.note ?? 'Dates not announced yet')}
+        {state === 'soldout' ? (p.soldOutDate ? `Sold out ${fmt(p.soldOutDate)}` : 'All units sold') : range || d.previewDate || p.note || 'Dates not announced yet'}
       </span>
     ) : (<span class="pv-date">{d.previewDate}</span>)}
     {variant === 'hero' && p.booking && state !== 'soldout' && <span class="pv-sub">Booking day: {fmt(p.booking)}</span>}
