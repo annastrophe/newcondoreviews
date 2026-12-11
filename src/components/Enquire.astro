@@ -115,6 +115,8 @@ const id = 'enq-' + Math.random().toString(36).slice(2, 8);
     }
     subject.value = `[NCR] ${type.value}: ${fd.get('project')}`;
     const data = Object.fromEntries(new FormData(form));
+    data['Source site'] = 'newcondoreviews.com';
+    data['Submitted from'] = location.href;
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
@@ -125,6 +127,7 @@ const id = 'enq-' + Math.random().toString(36).slice(2, 8);
       });
       if (!res.ok) throw new Error('bad');
       form.hidden = true; root.querySelector('.tabs').hidden = true; ok.style.display = 'block';
+      if (window.gtag) { try { window.gtag('event', 'generate_lead', { lead_method: type.value === 'Showflat visit' ? 'showflat_visit' : 'question', project: String(fd.get('project') || '') }); } catch (x) {} }
     } catch (_) {
       err.textContent = 'That didn\'t go through. Please try again in a minute.';
       err.hidden = false; btn.disabled = false; btn.textContent = 'Send';
