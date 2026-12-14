@@ -1,5 +1,5 @@
 ---
-name: Woodlands Drive 17 EC (Sim Lian)
+name: Clovelle of Woodlands
 formerName: Woodlands Drive 17 EC GLS (2H 2025 site)
 type: EC
 district: D25
@@ -8,7 +8,7 @@ region: OCR
 address: Woodlands Drive 17 (next to Wynwood Grand)
 developer: Sim Lian Group (Sim Lian Land and Sim Lian Development)
 tenure: 99-year leasehold
-units: About 570 (HDB estimate 560)
+units: About 570 (reported; HDB estimate 560)
 unitTypes: To be announced
 nearestMrt: "Woodlands South (Thomson-East Coast Line), sheltered walkway to Exit 5"
 landPrice: $484.0 million
@@ -16,14 +16,14 @@ landRate: "$794"
 landDate: 13 Jan 2026 (awarded 20 Jan 2026)
 bids: "3"
 expectedTop: To be announced
-previewDate: "Target: Apr 2027"
+previewDate: "Target: 2Q 2027"
 stage: 1
 status: Land sold
 sortDate: 2027-04-10
 summary: "The second EC site on Woodlands Drive 17, next to Wynwood Grand, on land that set an EC price record at the time. Still under the old 5-year MOP rules."
 mrtWalk: "Sheltered walk to Woodlands South MRT"
 topYear: "TOP TBC"
-updated: 2026-12-05
+updated: 2026-12-14
 bidList:
   - { name: "Sim Lian Group (winner)", psf: 794 }
   - { name: "CNQC, Forsea, Jianan", psf: 791 }
@@ -57,7 +57,7 @@ location:
   upcoming: []
 preview:
   status: tbc
-  note: "Market target is April 2027 (as of Dec 2026). No date from Sim Lian yet."
+  note: "EdgeProp reports a 2Q 2027 launch (Dec 2026). No exact date from Sim Lian yet."
 stacksNote: "We'll add a stack guide once the site plan is out. Check which blocks face Wynwood Grand."
 ---
 

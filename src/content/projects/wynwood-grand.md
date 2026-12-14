@@ -14,9 +14,9 @@ landPrice: $360.9 million
 landRate: "$782"
 landDate: 5 Aug 2025 (awarded 26 Aug 2025)
 bids: "5"
-expectedTop: Q2 2030 (developer)
-previewDate: "Target: e-applications 11–27 Dec 2026"
-bookingDate: "Target: 16 Jan 2027"
+expectedTop: "Q2 2030 (developer); vacant possession by Feb 2032"
+previewDate: "Preview from 11 Dec 2026; e-applications 11–27 Dec 2026"
+bookingDate: "16 Jan 2027"
 stage: 3
 status: Preview
 sortDate: 2026-12-11
@@ -24,7 +24,7 @@ summary: Woodlands' first new EC in about a decade, low-rise at 8 storeys, on la
 mrtWalk: "5 min to Woodlands South MRT"
 bedrooms: "3–5BR"
 topYear: "TOP 2030"
-updated: 2026-12-03
+updated: 2026-12-14
 bidList:
   - { name: "CDL (winner)", psf: 782 }
   - { name: "Sim Lian Group", psf: 781 }
@@ -36,13 +36,13 @@ comparables:
   - { name: "Aurelle of Tampines", psf: 721, note: "EC, launched at ~$1,766 psf" }
   - { name: "Otto Place (Tengah)", psf: 701, note: "EC, launched at ~$1,700 psf" }
   - { name: "Lumina Grand (Bukit Batok)", psf: 626, note: "EC, 2022 land" }
-estimate: { low: 1840, high: 1990, basis: "Land rate × 2.35–2.55, the range recent ECs launched at relative to their land cost" }
+estimate: { low: 1840, high: 1990, basis: "Land rate × 2.35–2.55, the range recent ECs launched at relative to their land cost. CDL's indicative starting prices (9 Dec 2026) work out to about $1,783–1,790 psf for the cheapest unit of each type; the average will be higher." }
 quality:
   summary: "CDL is one of Singapore's most experienced EC developers, and the design team is the one behind several of its recent, fully sold projects."
   team:
     - { role: "Developer", name: "City Developments Limited (CDL Divine Pte Ltd)" }
-    - { role: "Architect", name: "ADDP Architects", note: "reported" }
-    - { role: "Main contractor", name: "Woh Hup", note: "reported" }
+    - { role: "Architect", name: "ADDP Architects" }
+    - { role: "Main contractor", name: "Woh Hup" }
   track:
     - { name: "Lumina Grand EC, Bukit Batok (512 units)", note: "Sold 53% of units at launch; later fully sold and completed." }
     - { name: "Copen Grand EC, Tengah (639 units)", note: "First EC in Tengah, designed by ADDP. Fully sold and completed." }
@@ -69,7 +69,7 @@ location:
   upcoming:
     - { name: "RTS Link to Johor Bahru", when: "Targeted end-2026", note: "Woodlands North to Bukit Chagar in about five minutes." }
     - { name: "Woodlands Regional Centre / Woodlands Gateway", when: "Ongoing", note: "The north's main business hub, with new jobs, housing and a transport hub at Woodlands North." }
-    - { name: "Clovelle of Woodlands (next door)", when: "Launch expected 2027", note: "Sim Lian's ~560-unit EC on the neighbouring plot." }
+    - { name: "Clovelle of Woodlands (next door)", when: "Launch expected 2Q 2027", note: "Sim Lian's 570-unit EC on the neighbouring plot." }
 exit:
   summary: "A deep pool of HDB upgraders in the north should make resale straightforward after the MOP. The main risk is nearly 1,000 EC homes on two neighbouring plots completing around the same time."
   pools:
@@ -78,15 +78,15 @@ exit:
     - { who: "Tenants after the MOP (cross-border workers, Woodlands Health staff)", depth: "Moderate", why: "The RTS Link and the regional centre should support rental demand, but rents for large units in the north are modest." }
     - { who: "Foreign buyers", depth: "Thin", why: "ECs can only be sold to foreigners after 10 years." }
   risks:
-    - "Clovelle of Woodlands next door (~560 units) will compete for the same resale buyers around the same time."
+    - "Clovelle of Woodlands next door (570 units) will compete for the same resale buyers around the same time."
     - "Norwood Grand (348 units) and other Woodlands condos offer private-condo alternatives at similar prices."
     - "Record land price means a higher entry psf, which leaves less room for gains at MOP."
 preview:
-  status: target
+  status: confirmed
   start: 2026-12-11
   end: 2026-12-27
   booking: 2027-01-16
-  note: "Preview and EC e-application window as reported by multiple agents; CDL has not published the dates."
+  note: "Dates confirmed by CDL on 9 Dec 2026. E-applications close 27 Dec; bookings start 16 Jan 2027 in ballot order."
 priceCompare:
   - { name: "Aurelle of Tampines (EC)", psf: 1767, kind: "New launch", note: "Average to date" }
   - { name: "Otto Place (EC, Tengah)", psf: 1757, kind: "New launch", note: "Average to date" }
