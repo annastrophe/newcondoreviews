@@ -23,7 +23,7 @@ sortDate: 2027-12-01
 summary: "A small, 185-home EC near Canberra MRT on record EC land. It is the first EC site sold under the May 2026 rules: a 10-year MOP and no Deferred Payment Scheme."
 mrtWalk: "~10 min to Canberra MRT"
 topYear: "TOP TBC"
-updated: 2026-12-07
+updated: 2026-12-21
 bidList:
   - { name: "Santarli-led consortium (winner)", psf: 825 }
   - { name: "Intrepid (Hong Leong), TID", psf: 803 }
@@ -72,8 +72,8 @@ location:
     - { name: "Sembawang Shopping Centre and Sun Plaza", note: "Malls in Sembawang" }
   upcoming:
     - { name: "Sembawang Shipyard redevelopment", when: "After operations wind down around 2028", note: "Long-term plans for the waterfront site." }
-    - { name: "Sembawang Road EC", when: "Market target Feb 2027", note: "About 265 units nearby, under the old 5-year MOP." }
-    - { name: "Admiralty Walk EC site", when: "Tender closes 17 Dec 2026", note: "About 450 more EC homes in the north." }
+    - { name: "Fablewoode Residences (Sembawang Road EC)", when: "Launch reported for 1Q 2027", note: "About 265 units nearby, under the old 5-year MOP." }
+    - { name: "Admiralty Walk EC site", when: "Tender closed 17 Dec 2026; award pending", note: "About 450 EC homes, about 1.4km from Sembawang MRT. Sim Lian was the only bidder, at $428 psf ppr, about 48% below this site's land price." }
 exit:
   summary: "Sembawang has many HDB upgraders, and a small project means few competing resale units within the development. The 10-year MOP pushes any resale far out and makes this a home to live in, not a short-term play."
   pools:
@@ -85,6 +85,7 @@ exit:
     - "Record EC land price means a high entry psf for a 10-year-MOP EC."
     - "Nearby old-rule ECs (Sembawang Road, Woodlands Drive 17) launch first and keep the 5-year MOP, which buyers may prefer."
     - "Small project of about 185 homes: fewer facilities and a thin resale record within the development."
+    - "If the Admiralty Walk EC site is awarded at $428 psf ppr, a nearby 10-year-MOP EC with much cheaper land could launch at a lower price, though it is further from an MRT station."
 preview:
   status: tbc
   note: "No launch date from the developer yet (as of Dec 2026). Analysts expect a 2027 launch."

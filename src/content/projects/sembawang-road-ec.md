@@ -1,6 +1,6 @@
 ---
-name: Sembawang Road EC
-formerName: Sembawang Road EC GLS
+name: Fablewoode Residences
+formerName: Sembawang Road EC
 type: EC
 district: D27
 area: Sembawang
@@ -23,7 +23,7 @@ sortDate: 2027-02-26
 summary: "A small, low-rise EC along a waterway near Canberra MRT, on the cheapest EC land sold since 2022. One of the last five ECs under the old 5-year MOP rules."
 mrtWalk: "~10 min to Canberra MRT"
 topYear: "TOP TBC"
-updated: 2026-12-05
+updated: 2026-12-21
 bidList:
   - { name: "Oriental Pacific Development (winner)", psf: 692 }
   - { name: "TID", psf: 665 }
@@ -39,7 +39,7 @@ comparables:
 estimate: { low: 1650, high: 1750, basis: "PropNex's post-tender estimate of an average above $1,700 psf; lowest land cost among the upcoming ECs" }
 preview:
   status: tbc
-  note: "Market target is February 2027 (as of Dec 2026). No date from the developer yet."
+  note: "Now marketed as Fablewoode Residences. Launch reported for 1Q 2027 (market target February); no date from the developer yet (as of 21 Dec 2026)."
 stacksNote: "Low-rise site with a plot ratio of 1.4. We'll add a stack guide once the site plan is out; waterway-facing stacks will be the ones to look at."
 ---
 
