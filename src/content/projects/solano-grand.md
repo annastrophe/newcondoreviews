@@ -7,7 +7,7 @@ region: OCR
 address: Senja Close
 developer: City Developments Limited (CDL Constellation Pte Ltd)
 tenure: 99-year leasehold
-units: About 302
+units: About 300–302
 unitTypes: 3 to 5 bedrooms (developer pre-launch information)
 nearestMrt: Jelapang LRT (Bukit Panjang LRT line)
 landPrice: $252.9 million
@@ -15,16 +15,16 @@ landRate: "$771"
 landDate: 5 Aug 2025 (awarded 26 Aug 2025)
 bids: "5"
 expectedTop: Around 2029–2030
-previewDate: "Target: 8 Jan 2027"
-bookingDate: "Expected: Feb 2027"
+previewDate: "Target: preview and e-applications 9–19 Jan 2027"
+bookingDate: "Target: 13 Feb 2027"
 stage: 2
 status: Details confirmed
-sortDate: 2027-01-08
+sortDate: 2027-01-09
 summary: The first EC in Bukit Panjang in about 15 years. Two towers, around 302 homes, by the same developer and in the same tender round as Wynwood Grand.
 mrtWalk: "Near Jelapang LRT"
 bedrooms: "3–5BR"
 topYear: "TOP ~2029–30"
-updated: 2026-12-05
+updated: 2026-12-21
 bidList:
   - { name: "CDL (winner)", psf: 771 }
 bidNote: "5 bids received. Only the top bid has been widely reported."
@@ -79,18 +79,26 @@ exit:
     - "Older nearby ECs and condos (e.g. Blossom Residences) will be cheaper alternatives."
 preview:
   status: target
-  start: 2027-01-08
-  note: "Target preview date as reported in the market (Dec 2026). CDL hasn't published the dates yet."
+  start: 2027-01-09
+  end: 2027-01-19
+  booking: 2027-02-13
+  note: "Target dates reported by sales agents (Dec 2026): showflat and e-applications 9–19 Jan, prices 11–12 Feb, booking 13 Feb 2027. CDL hasn't published the dates yet."
 priceCompare:
   - { name: "Aurelle of Tampines (EC)", psf: 1767, kind: "New launch", note: "Average to date" }
   - { name: "Otto Place (EC, Tengah)", psf: 1757, kind: "New launch", note: "Average to date" }
   - { name: "Novo Place (EC, Tengah)", psf: 1654, kind: "New launch", note: "Average to date" }
   - { name: "Lumina Grand (EC, Bukit Batok)", psf: 1512, kind: "New launch", note: "Average, 2024" }
 priceCompareSource: "EdgeProp transaction data; resale comparisons added once the price list is out"
+unitMix:
+  - { type: "3BR Premium + Study", units: 102, size: "861–947 sq ft" }
+  - { type: "4BR Premium", units: 124, size: "1,033–1,076 sq ft" }
+  - { type: "4BR Premium + Study", units: 51, size: "About 1,140 sq ft" }
+  - { type: "5BR Premium", units: 23, size: "About 1,227 sq ft" }
 typicalSizes:
-  - { type: "3-bedroom", sqft: 900 }
-  - { type: "4-bedroom", sqft: 1100 }
-  - { type: "5-bedroom", sqft: 1350 }
+  - { type: "3-bedroom + study", sqft: 904 }
+  - { type: "4-bedroom", sqft: 1055 }
+  - { type: "4-bedroom + study", sqft: 1140 }
+  - { type: "5-bedroom", sqft: 1227 }
 stacksNote: "We'll add a stack-by-stack guide once CDL releases the site plan. With two tall towers, facing and floor will matter more than usual."
 images:
   - { src: "/projects/solano-grand/facade.jpg", alt: "Solano Grand's two residential towers at Senja Close", credit: "Artist's impression · CDL" }

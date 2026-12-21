@@ -4,14 +4,14 @@ description: "What's known about Solano Grand so far: around 302 homes in two 26
 project: solano-grand
 stage: 2
 date: 2026-12-03
-updated: 2026-12-05
+updated: 2026-12-21
 faq:
   - q: How many units does Solano Grand have?
     a: About 302, based on the development application and the developer's sales briefing. The original tender estimate was about 295.
   - q: Which MRT or LRT is nearest to Solano Grand?
     a: Jelapang LRT on the Bukit Panjang LRT line. The nearest MRT interchange is Bukit Panjang on the Downtown Line, reached by LRT or bus.
   - q: When does Solano Grand preview?
-    a: The preview is now targeted for 8 January 2027 (market target as of December 2026). CDL has not published final dates.
+    a: Sales agents report a showflat preview and e-application window of 9 to 19 January 2027, with prices released on 11–12 February and booking day on 13 February 2027. CDL has not published the dates yet.
 sources:
   - title: "PropertyNet – Solano Grand EC first look"
     url: https://propertynet.sg/new-launch-condos/solano-grand/
@@ -19,6 +19,8 @@ sources:
     url: https://propertyreviewsg.com/solano-grand-ec/
   - title: "The Listing Colony – Solano Grand EC at Senja Close"
     url: https://www.thelistingcolony.com/solano-grand-ec-at-senja-close/
+  - title: "HDB EC – Solano Grand EC (reported dates and unit mix)"
+    url: https://www.hdbec.sg/solano-grand-ec/
 ---
 
 CDL has started marketing its Senja Close EC as **Solano Grand**. Details are thinner than for Wynwood Grand because CDL is launching Woodlands first, but the main facts are now on record.
@@ -38,8 +40,10 @@ CDL has started marketing its Senja Close EC as **Solano Grand**. Details are th
 
 ## Still estimates
 
-- **Preview and e-application:** targeted to start 8 January 2027 (updated December 2026; CDL yet to confirm)
-- **Booking:** expected around February 2027
+- **Preview and e-application:** reported as 9 to 19 January 2027 (sales agents, December 2026; CDL yet to confirm)
+- **Price release:** reported as 11–12 February 2027
+- **Booking day:** reported as 13 February 2027
+- **Unit mix (reported, about 300 homes):** 102 three-bedroom + study (861–947 sq ft), 124 four-bedroom (1,033–1,076 sq ft), 51 four-bedroom + study (about 1,140 sq ft) and 23 five-bedroom (about 1,227 sq ft). Treat the sizes as indicative until CDL releases floor plans.
 - **Completion:** around 2029 to 2030
 
 ## What the details tell you
@@ -52,9 +56,9 @@ CDL has started marketing its Senja Close EC as **Solano Grand**. Details are th
 
 ## What we're still waiting for
 
-- Exact unit mix and sizes
+- Official floor plans and sizes
 - Price list
-- Confirmed preview and booking dates
+- CDL's confirmation of the preview and booking dates
 - Whether the Deferred Payment Scheme is offered
 
 We'll publish the full review before the preview opens.
